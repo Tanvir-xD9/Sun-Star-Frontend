@@ -1,5 +1,4 @@
 import Login from "../pages/auth/Login";
-import Register from "../pages/auth/Register";
 import Categories from "../pages/Categories/Categories";
 import AdminDashboard from "../pages/Dashboard/AdminDashboard";
 import ModeratorDashboard from "../pages/Dashboard/ModeratorDashboard";
@@ -30,10 +29,6 @@ export const publicRoutes = [
   {
     path: "/login",
     element: Login,
-  },
-  {
-    path: "/register",
-    element: Register,
   },
 ];
 

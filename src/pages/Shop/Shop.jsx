@@ -201,9 +201,147 @@ const Shop = () => {
         </header>
 
         {/* Main Body */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
-          {/* Circular Category Showcase Strip - High-contrast Japanese Craft Aesthetic */}
-          <div className="mb-14 relative bg-gradient-to-b from-[#16181d] to-[#0f1013] border border-[#282c35] rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+          {/* ================= 1. PREMIUM TOP HERO SECTION ================= */}
+          <section className="relative rounded-3xl overflow-hidden mb-12 sm:mb-14 shadow-2xl bg-gradient-to-br from-[#16181d] via-[#0f1013] to-[#0c0d10] text-white border border-[#282c35]">
+            {/* Subtle Warm Gold Radial Backlight Glows */}
+            <div className="absolute -top-20 -right-20 w-[34rem] h-[34rem] bg-[#f3c26b]/15 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute -bottom-10 left-1/3 w-80 h-80 bg-[#f3c26b]/10 rounded-full blur-[90px] pointer-events-none"></div>
+
+            <div className="relative z-10 px-6 sm:px-12 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              {/* Left Column: High-Converting Value Pitch */}
+              <div className="lg:col-span-7 space-y-5">
+                <div className="inline-flex items-center gap-2 bg-[#f3c26b]/15 border border-[#f3c26b]/30 text-[#f3c26b] text-xs font-bold px-4 py-1.5 rounded-full tracking-wider uppercase backdrop-blur-md">
+                  <HiSparkles className="text-sm text-[#f3c26b]" />
+                  <span>Japan Technology Rechargeable Gear • Direct Factory Offers</span>
+                </div>
+
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-white">
+                  Extreme Brightness. <br />
+                  <span className="bg-gradient-to-r from-[#fbe6ba] via-[#f3c26b] to-[#caa043] bg-clip-text text-transparent drop-shadow-sm">
+                    Unstoppable Endurance.
+                  </span>
+                </h1>
+
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                  Say goodbye to dim flashlights and short battery life. Get heavy-duty rechargeable illumination engineered to cut through 1,000 meters of pitch-black darkness with 24-hour power backup.
+                </p>
+
+                {/* Social Proof & Trust Strip */}
+                <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-300 pt-1">
+                  <div className="flex items-center gap-1.5 text-amber-400">
+                    <div className="flex text-amber-400">★★★★★</div>
+                    <span className="text-white font-bold">4.9/5</span>
+                    <span className="text-slate-400">(2,400+ Verified Buyers)</span>
+                  </div>
+                  <span className="hidden sm:inline text-slate-600">•</span>
+                  <div className="flex items-center gap-1.5 text-emerald-400">
+                    <HiShieldCheck className="text-base" />
+                    <span>100% Genuine Japan Standard</span>
+                  </div>
+                </div>
+
+                {/* Primary CTA Buttons */}
+                <div className="pt-3 flex flex-wrap gap-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById("catalog-section");
+                      if (el) el.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-xl shadow-[#f3c26b]/20 transition flex items-center gap-2 cursor-pointer"
+                  >
+                    <span>Shop Best Deals</span>
+                    <HiArrowRight className="text-base" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById("category-showcase");
+                      if (el) el.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="border border-[#282c35] hover:border-[#f3c26b] bg-[#16181d]/80 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
+                  >
+                    <span>Browse Categories</span>
+                    <span>↓</span>
+                  </button>
+                </div>
+
+                {/* Value Micro-Pills */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2 text-[11px] text-slate-400">
+                  <span className="flex items-center gap-1 bg-[#16181d] px-3 py-1.5 rounded-lg border border-[#282c35]">
+                    ⚡ USB Type-C Fast Charge
+                  </span>
+                  <span className="flex items-center gap-1 bg-[#16181d] px-3 py-1.5 rounded-lg border border-[#282c35]">
+                    🌧️ IP65 Water Resistant
+                  </span>
+                  <span className="flex items-center gap-1 bg-[#16181d] px-3 py-1.5 rounded-lg border border-[#282c35]">
+                    📦 Cash on Delivery Available
+                  </span>
+                </div>
+              </div>
+
+              {/* Right Column: Hero Showcase Visual Card */}
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <div className="bg-[#16181d]/95 backdrop-blur-xl border border-[#f3c26b]/30 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-sm w-full text-center space-y-4 relative">
+                  <div className="absolute -top-3 right-6 bg-gradient-to-r from-red-600 to-amber-600 text-white font-black text-[10px] tracking-wider uppercase px-3 py-1 rounded-full shadow-md">
+                    HOT PROMOTION
+                  </div>
+
+                  {products.length > 0 && products[0].thumbnail ? (
+                    <div className="relative aspect-square max-w-[220px] mx-auto rounded-2xl bg-[#0f1013] border border-[#282c35] p-3 flex items-center justify-center overflow-hidden group">
+                      <img
+                        src={getImageUrl(products[0].thumbnail)}
+                        alt={products[0].title}
+                        className="w-full h-full object-contain group-hover:scale-105 transition duration-300 drop-shadow-md"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-[#f3c26b] to-[#caa043] flex items-center justify-center text-slate-950 text-4xl font-black shadow-lg shadow-[#f3c26b]/30">
+                      🔦
+                    </div>
+                  )}
+
+                  <div>
+                    <span className="text-[11px] font-bold text-[#f3c26b] uppercase tracking-wider">
+                      {products.length > 0 ? products[0].category?.name || "Featured Flagship" : "Featured Flagship"}
+                    </span>
+                    <h3 className="font-extrabold text-white text-base mt-1 line-clamp-1">
+                      {products.length > 0 ? products[0].title : "High Power Telescopic Flashlight"}
+                    </h3>
+                    <div className="flex items-baseline justify-center gap-2 mt-2">
+                      <span className="text-2xl font-black text-white">
+                        ৳{products.length > 0 ? products[0].discountPrice || products[0].price : "1,500"}
+                      </span>
+                      {products.length > 0 && products[0].discountPrice && (
+                        <span className="text-xs text-slate-500 line-through">
+                          ৳{products[0].price}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (products.length > 0) {
+                        const el = document.getElementById("catalog-section");
+                        if (el) el.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }}
+                    className="w-full bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs py-3 px-5 rounded-xl transition shadow-lg shadow-[#f3c26b]/20 flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>View Product Details</span>
+                    <span>→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ================= 2. CIRCULAR CATEGORY SHOWCASE STRIP ================= */}
+          <div id="category-showcase" className="mb-14 scroll-mt-28 relative bg-gradient-to-b from-[#16181d] to-[#0f1013] border border-[#282c35] rounded-3xl p-6 sm:p-8 shadow-2xl">
             {/* Header info */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b border-[#282c35]">
               <div>
@@ -325,81 +463,6 @@ const Shop = () => {
                   </button>
                 );
               })}
-            </div>
-          </div>
-
-          {/* Premium Sunstar Hero Banner - Inspired by 'Brighter than ever' */}
-          <div className="relative rounded-3xl overflow-hidden mb-10 shadow-2xl bg-[#0f1013] text-white border border-[#282c35]">
-            {/* Subtle Warm Gold Radial Backlight */}
-            <div className="absolute top-0 right-1/4 w-[32rem] h-[32rem] bg-[#f3c26b]/15 rounded-full blur-[100px] pointer-events-none"></div>
-            <div className="absolute -bottom-10 right-0 w-80 h-80 bg-[#f3c26b]/10 rounded-full blur-[80px] pointer-events-none"></div>
-
-            <div className="relative z-10 px-6 sm:px-12 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left Content - High Converting Sales & Customer Benefits */}
-              <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 bg-[#f3c26b]/15 border border-[#f3c26b]/30 text-[#f3c26b] text-xs font-bold px-3.5 py-1.5 rounded-full tracking-wider uppercase backdrop-blur-md">
-                  <HiSparkles className="text-sm text-[#f3c26b]" />
-                  <span>Engineered in Japan Standard • Up to 40% Off Direct</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-white">
-                  Power Your World <br />
-                  <span className="bg-gradient-to-r from-[#fbe6ba] via-[#f3c26b] to-[#caa043] bg-clip-text text-transparent drop-shadow-sm">
-                    Brighter & Longer.
-                  </span>
-                </h1>
-
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
-                  Never get caught in the dark again. Experience ultra-bright 1000m beam distance, rapid Type-C rechargeable power, and unbreakable military-grade durability designed for your home, work, and outdoor adventures.
-                </p>
-
-                {/* Direct Customer Benefit Badges */}
-                <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-200">
-                  <div className="flex items-center gap-1.5 bg-[#16181d] px-3.5 py-2 rounded-xl border border-[#282c35]">
-                    <HiLightningBolt className="text-[#f3c26b] text-base" />
-                    <span>24h Backup & Phone Charging</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 bg-[#16181d] px-3.5 py-2 rounded-xl border border-[#282c35]">
-                    <HiShieldCheck className="text-[#f3c26b] text-base" />
-                    <span>1-Year Free Replacement</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 bg-[#16181d] px-3.5 py-2 rounded-xl border border-[#282c35]">
-                    <span className="text-[#f3c26b] font-bold">৳</span>
-                    <span>Cash on Delivery</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Visual Action Card */}
-              <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="bg-[#16181d]/95 backdrop-blur-xl border border-[#f3c26b]/30 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-sm w-full text-center space-y-4">
-                  <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-[#f3c26b] to-[#caa043] flex items-center justify-center text-slate-950 text-3xl font-black shadow-lg shadow-[#f3c26b]/30">
-                    🔦
-                  </div>
-                  <div>
-                    <span className="inline-block bg-red-600/20 text-red-400 border border-red-500/30 text-[10px] font-black px-2.5 py-0.5 rounded-full mb-1">
-                      LIMITED STOCK DISCOUNT
-                    </span>
-                    <h3 className="font-extrabold text-white text-lg">Direct Manufacturer Deals</h3>
-                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                      Save big on authentic factory-direct models with guaranteed genuine battery capacity and zero fake lumens.
-                    </p>
-                  </div>
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const el = document.getElementById("catalog-section");
-                        if (el) el.scrollIntoView({ behavior: "smooth" });
-                      }}
-                      className="w-full bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs py-3 px-5 rounded-xl transition shadow-lg shadow-[#f3c26b]/20 flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <span>Shop Special Offers Below</span>
-                      <span>↓</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { HiEye, HiEyeOff, HiLockClosed, HiUser, HiArrowLeft } from "react-icons/hi";
 import { Link } from "react-router-dom";
 import useLogin from "../../hooks/useLogin";
@@ -35,23 +34,23 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden font-sans">
-      {/* Background Glow Accents */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="min-h-screen bg-[#0c0d10] flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden font-sans">
+      {/* Warm Gold Ambient Glows */}
+      <div className="absolute top-1/4 -left-20 w-[30rem] h-[30rem] bg-[#f3c26b]/10 rounded-full blur-[130px] pointer-events-none"></div>
+      <div className="absolute bottom-1/4 -right-20 w-[30rem] h-[30rem] bg-[#f3c26b]/10 rounded-full blur-[130px] pointer-events-none"></div>
 
-      {/* Main Card */}
-      <div className="w-full max-w-5xl bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-800/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10">
+      {/* Main Container Card */}
+      <div className="w-full max-w-5xl bg-[#16181d] rounded-3xl shadow-2xl border border-[#282c35] overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10">
         
         {/* Left Side: Brand & Showcase */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900 p-8 sm:p-12 flex flex-col justify-between text-white relative overflow-hidden">
-          {/* Subtle Graphic Element */}
-          <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+        <div className="lg:col-span-5 bg-gradient-to-br from-[#1f2229] via-[#16181d] to-[#0f1013] border-b lg:border-b-0 lg:border-r border-[#282c35] p-8 sm:p-12 flex flex-col justify-between text-white relative overflow-hidden">
+          {/* Subtle Radial Element */}
+          <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-[#f3c26b]/10 rounded-full blur-2xl pointer-events-none"></div>
 
           <div>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-200 hover:text-white transition group"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-[#f3c26b] transition group"
             >
               <HiArrowLeft className="group-hover:-translate-x-1 transition duration-200" /> Back to Store
             </Link>
@@ -62,64 +61,64 @@ const Login = () => {
                 alt="Sunstar Logo"
                 className="w-16 h-16 object-contain mb-4 drop-shadow-lg"
               />
-              <div className="inline-block bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase mb-4 text-blue-200">
-                Authorized Access
+              <div className="inline-block bg-[#f3c26b]/10 border border-[#f3c26b]/25 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase mb-4 text-[#f3c26b]">
+                Authorized Merchant Portal
               </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-white">
                 SUNSTAR
               </h1>
-              <p className="text-blue-100/90 text-sm mt-3 leading-relaxed">
-                Rechargeable Lighting, Power & Appliances Engineered with Precision.
+              <p className="text-slate-300 text-sm mt-3 leading-relaxed">
+                Japanese Standard Rechargeable Lighting & Power Solutions.
               </p>
             </div>
           </div>
 
           <div className="mt-12 space-y-4">
-            <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/30 flex items-center justify-center text-blue-300 font-bold">
+            <div className="p-4 rounded-2xl bg-[#0f1013] border border-[#282c35] flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#f3c26b]/15 text-[#f3c26b] flex items-center justify-center font-bold text-lg">
                 ⚡
               </div>
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-white">Direct Catalog Access</h4>
-                <p className="text-[11px] text-blue-100/80">Manage products, inventory, and storefront assets.</p>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-white">Secure Store Control</h4>
+                <p className="text-[11px] text-slate-400">Manage products, stock levels, and store categories.</p>
               </div>
             </div>
 
-            <p className="text-xs text-blue-200/60 text-center">
-              © {new Date().getFullYear()} Sunstar Japan Standard. All rights reserved.
+            <p className="text-xs text-slate-500 text-center">
+              © {new Date().getFullYear()} Sunstar Platform. All rights reserved.
             </p>
           </div>
         </div>
 
         {/* Right Side: Form */}
-        <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-slate-900">
+        <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-[#16181d]">
           <div className="max-w-md w-full mx-auto">
             <div className="mb-8">
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 Welcome Back
               </h2>
               <p className="text-slate-400 text-sm mt-1.5">
-                Sign in to access your Sunstar account and dashboard.
+                Sign in with your administrator credentials to access your dashboard.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Username Input */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
                   Username
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
                     <HiUser className="text-lg" />
                   </span>
                   <input
                     type="text"
                     required
-                    placeholder="Enter your username"
+                    placeholder="e.g. admin"
                     value={userName}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full bg-slate-800/80 text-white placeholder-slate-500 rounded-xl border border-slate-700/80 pl-10 pr-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition"
+                    className="w-full bg-[#0f1013] text-white placeholder-slate-500 rounded-xl border border-[#282c35] pl-10 pr-4 py-3 text-sm focus:border-[#f3c26b] focus:ring-2 focus:ring-[#f3c26b]/20 outline-none transition"
                   />
                 </div>
               </div>
@@ -127,22 +126,22 @@ const Login = () => {
               {/* Password Input */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                     Password
                   </label>
                   <a
                     href="#forgot"
                     onClick={(e) => {
                       e.preventDefault();
-                      showToast("Please contact your system admin to reset credentials.", "info");
+                      showToast("Default credentials: admin / admin123. Contact administrator for assistance.", "info");
                     }}
-                    className="text-xs text-blue-400 hover:text-blue-300 font-medium transition"
+                    className="text-xs text-[#f3c26b] hover:text-[#fbe6ba] font-medium transition"
                   >
                     Forgot password?
                   </a>
                 </div>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
                     <HiLockClosed className="text-lg" />
                   </span>
                   <input
@@ -151,12 +150,12 @@ const Login = () => {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-slate-800/80 text-white placeholder-slate-500 rounded-xl border border-slate-700/80 pl-10 pr-11 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition"
+                    className="w-full bg-[#0f1013] text-white placeholder-slate-500 rounded-xl border border-[#282c35] pl-10 pr-11 py-3 text-sm focus:border-[#f3c26b] focus:ring-2 focus:ring-[#f3c26b]/20 outline-none transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 hover:text-slate-300 transition"
+                    className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-white transition"
                   >
                     {showPassword ? <HiEyeOff className="text-lg" /> : <HiEye className="text-lg" />}
                   </button>
@@ -167,20 +166,14 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-blue-600/30 transition duration-200 text-sm tracking-wide"
+                className="w-full mt-2 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] disabled:opacity-50 text-slate-950 font-black py-3.5 rounded-xl shadow-lg shadow-[#f3c26b]/20 transition duration-200 text-sm tracking-wide cursor-pointer"
               >
-                {loading ? "Authenticating..." : "Sign In"}
+                {loading ? "Authenticating..." : "Sign In to Dashboard"}
               </button>
 
-              {/* Register Redirect */}
-              <div className="text-center pt-4 border-t border-slate-800 text-sm text-slate-400">
-                Need a new account?{" "}
-                <Link
-                  to="/register"
-                  className="text-blue-400 hover:text-blue-300 font-semibold transition"
-                >
-                  Create Account
-                </Link>
+              {/* Portal Security Notice */}
+              <div className="text-center pt-4 border-t border-[#282c35] text-xs text-slate-500">
+                <span>Internal Staff & Management Access Only</span>
               </div>
             </form>
           </div>
