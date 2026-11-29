@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ================= SUNSTAR OBSIDIAN & GOLD PALETTE ================= */
+  --sunstar-bg-dark: #0f1013;
+  --sunstar-bg-card: #16181d;
+  --sunstar-bg-hover: #1f2229;
+  --sunstar-border: #282c35;
+
+  /* Gold Highlights from the banner */
+  --sunstar-gold: #f3c26b;
+  --sunstar-gold-hover: #e5b255;
+  --sunstar-gold-dark: #caa043;
+  --sunstar-gold-light: #fbe6ba;
+
+  /* Text colors */
+  --sunstar-text-main: #ffffff;
+  --sunstar-text-muted: #9ba1b0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html:not(.dark) body {
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+html.dark body {
+  background-color: #0c0d10;
+  color: #f3f4f6;
+}
+
+/* Form elements styling to ensure crisp text visibility in both Light and Dark modes */
+label {
+  color: inherit;
+}
+
+input, textarea, select {
+  color: #0f172a;
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dark input, .dark textarea, .dark select {
+  color: #f8fafc;
+  background-color: #16181d;
+  border-color: #282c35;
+}
+
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* Custom Scrollbar */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Gold Accent Badges & Glows */
+.sunstar-gold-glow {
+  text-shadow: 0 0 20px rgba(243, 194, 107, 0.45);
+}
+
+.sunstar-gold-gradient {
+  background: linear-gradient(135deg, #fbe6ba 0%, #f3c26b 50%, #caa043 100%);
+}
+
+.sunstar-border-glow {
+  border-color: rgba(243, 194, 107, 0.3);
+  box-shadow: 0 0 15px rgba(243, 194, 107, 0.1);
+}
