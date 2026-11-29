@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { HiUpload } from "react-icons/hi";
+import { HiUpload, HiX } from "react-icons/hi";
 import CustomModal from "../../components/CustomModal";
 import useProducts from "../../hooks/useProducts";
 import useCategory from "../../hooks/useCategory";
+import { getImageUrl } from "../../utils/getImageUrl";
 
 const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
   const { createProduct, updateProduct, loading } = useProducts();
@@ -21,7 +22,9 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
     isActive: true,
   });
 
-  const [images, setImages] = useState([]);
+  // Array of File objects selected by the user
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  // Array of preview URLs or existing image URLs
   const [previews, setPreviews] = useState([]);
 
   useEffect(() => {
@@ -44,12 +47,16 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
         isFeatured: Boolean(selectedProduct.isFeatured),
         isActive: selectedProduct.isActive !== undefined ? Boolean(selectedProduct.isActive) : true,
       });
-      if (selectedProduct.thumbnail) {
-        setPreviews([selectedProduct.thumbnail]);
-      } else {
-        setPreviews([]);
+
+      // Populate existing images from product.images or product.thumbnail
+      const existing = [];
+      if (selectedProduct.images && selectedProduct.images.length > 0) {
+        selectedProduct.images.forEach((img) => existing.push(getImageUrl(img.url)));
+      } else if (selectedProduct.thumbnail) {
+        existing.push(getImageUrl(selectedProduct.thumbnail));
       }
-      setImages([]);
+      setPreviews(existing);
+      setSelectedFiles([]);
     } else {
       setFormData({
         title: "",
@@ -62,7 +69,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
         isFeatured: false,
         isActive: true,
       });
-      setImages([]);
+      setSelectedFiles([]);
       setPreviews([]);
     }
   }, [selectedProduct, open]);
@@ -81,9 +88,32 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
 
   const handleImageChange = (e) => {
     const files = Array.from(e.target.files);
-    setImages(files);
-    const newPreviews = files.map((file) => URL.createObjectURL(file));
-    setPreviews(newPreviews);
+    if (!files.length) return;
+
+    const remainingSlots = 5 - (selectedProduct ? 0 : selectedFiles.length);
+    if (files.length > remainingSlots && !selectedProduct) {
+      toast.warning(`You can upload at most 5 photos. Adding the first ${remainingSlots}.`);
+    }
+
+    const filesToAdd = files.slice(0, remainingSlots > 0 ? remainingSlots : 5);
+    const newFilePreviews = filesToAdd.map((file) => ({
+      url: URL.createObjectURL(file),
+      file,
+    }));
+
+    if (selectedProduct) {
+      // In edit mode, replace or append new files
+      setSelectedFiles(filesToAdd);
+      setPreviews(newFilePreviews.map((p) => p.url));
+    } else {
+      setSelectedFiles((prev) => [...prev, ...filesToAdd].slice(0, 5));
+      setPreviews((prev) => [...prev, ...newFilePreviews.map((p) => p.url)].slice(0, 5));
+    }
+  };
+
+  const handleRemovePhoto = (index) => {
+    setPreviews((prev) => prev.filter((_, i) => i !== index));
+    setSelectedFiles((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleSubmit = async (e) => {
@@ -109,13 +139,17 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
     data.append("isFeatured", formData.isFeatured);
     data.append("isActive", formData.isActive);
 
+    let res;
     if (selectedProduct) {
-      if (images.length > 0) {
-        data.append("thumbnail", images[0]);
+      if (selectedFiles.length > 0) {
+        data.append("thumbnail", selectedFiles[0]);
+        selectedFiles.forEach((file) => {
+          data.append("images", file);
+        });
       }
       res = await updateProduct(selectedProduct.id, data);
     } else {
-      images.forEach((file) => {
+      selectedFiles.forEach((file) => {
         data.append("images", file);
       });
       res = await createProduct(data);
@@ -149,7 +183,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
             </label>
             <input
               required
-              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#f3c26b]"
               placeholder="e.g. Rechargeable Zoomable Flashlight"
               value={formData.title}
               onChange={handleChange}
@@ -161,7 +195,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
               SKU / Code
             </label>
             <input
-              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#f3c26b]"
               placeholder="e.g. SUN-101"
               value={formData.sku}
               onChange={handleChange}
@@ -180,7 +214,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
               name="categoryId"
               value={formData.categoryId}
               onChange={handleChange}
-              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#f3c26b]"
             >
               <option value="">Select Category</option>
               {categories.map((cat) => (
@@ -203,7 +237,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
               placeholder="0.00"
               value={formData.price}
               onChange={handleChange}
-              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#f3c26b]"
             />
           </div>
 
@@ -218,7 +252,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
               placeholder="Discount"
               value={formData.discountPrice}
               onChange={handleChange}
-              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#f3c26b]"
             />
           </div>
 
@@ -231,7 +265,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
               name="stock"
               value={formData.stock}
               onChange={handleChange}
-              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#f3c26b]"
             />
           </div>
         </div>
@@ -244,41 +278,66 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
           <textarea
             rows={3}
             name="description"
-            className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Product details, battery specifications, dimensions..."
+            className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#f3c26b]"
+            placeholder="Product details, battery specifications, lumens, dimensions..."
             value={formData.description}
             onChange={handleChange}
           />
         </div>
 
-        {/* Image Upload Area */}
+        {/* Image Upload Area (1 to 5 Photos) */}
         <div>
-          <label className="block mb-1.5 text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-            Product Photos
-          </label>
-          <div className="border-2 border-dashed border-gray-300 dark:border-slate-700 rounded-xl p-4 text-center hover:border-blue-500 transition relative bg-gray-50/50 dark:bg-slate-800/50">
-            <input
-              type="file"
-              multiple
-              accept="image/*"
-              onChange={handleImageChange}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            />
-            <HiUpload className="mx-auto text-2xl text-gray-400 mb-1" />
-            <p className="text-xs font-medium text-gray-700 dark:text-gray-300">
-              Click or drag photos to upload
-            </p>
+          <div className="flex items-center justify-between mb-1.5">
+            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+              Product Photos (Up to 5)
+            </label>
+            <span className="text-xs text-gray-500 font-medium">
+              {previews.length} / 5 uploaded
+            </span>
           </div>
 
+          {previews.length < 5 && (
+            <div className="border-2 border-dashed border-gray-300 dark:border-slate-700 rounded-xl p-4 text-center hover:border-[#f3c26b] transition relative bg-gray-50/50 dark:bg-slate-800/50">
+              <input
+                type="file"
+                multiple
+                accept="image/*"
+                onChange={handleImageChange}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              />
+              <HiUpload className="mx-auto text-2xl text-gray-400 mb-1" />
+              <p className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                Click or drag up to 5 photos to upload
+              </p>
+              <p className="text-[11px] text-gray-400 mt-0.5">
+                First photo will be used as the primary catalog thumbnail
+              </p>
+            </div>
+          )}
+
           {previews.length > 0 && (
-            <div className="flex gap-2.5 mt-3 overflow-x-auto pb-1">
+            <div className="grid grid-cols-5 gap-3 mt-3">
               {previews.map((src, index) => (
-                <img
-                  key={index}
-                  src={src}
-                  alt="preview"
-                  className="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-slate-700 shadow-sm"
-                />
+                <div key={index} className="relative group aspect-square rounded-xl overflow-hidden border border-gray-200 dark:border-slate-700 bg-black/5 shadow-sm">
+                  <img
+                    src={src}
+                    alt={`Product preview ${index + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                  {index === 0 && (
+                    <span className="absolute bottom-1 left-1 bg-[#f3c26b] text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded shadow">
+                      COVER
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleRemovePhoto(index)}
+                    className="absolute top-1 right-1 p-1 rounded-full bg-red-600/90 text-white opacity-0 group-hover:opacity-100 transition shadow hover:bg-red-700"
+                    title="Remove photo"
+                  >
+                    <HiX className="text-xs" />
+                  </button>
+                </div>
               ))}
             </div>
           )}
@@ -292,7 +351,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
               name="isActive"
               checked={formData.isActive}
               onChange={handleChange}
-              className="rounded text-blue-600 focus:ring-blue-500 h-4 w-4"
+              className="rounded text-amber-500 focus:ring-amber-400 h-4 w-4"
             />
             Active (Visible in Store)
           </label>
@@ -303,7 +362,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
               name="isFeatured"
               checked={formData.isFeatured}
               onChange={handleChange}
-              className="rounded text-blue-600 focus:ring-blue-500 h-4 w-4"
+              className="rounded text-amber-500 focus:ring-amber-400 h-4 w-4"
             />
             Featured Item
           </label>
@@ -322,7 +381,7 @@ const CreateProduct = ({ open, setOpen, selectedProduct, onSuccess }) => {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 px-6 py-2 text-sm text-white font-semibold shadow-sm transition"
+            className="rounded-xl bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] disabled:opacity-50 px-6 py-2 text-sm text-slate-950 font-bold shadow-md transition"
           >
             {loading ? "Saving..." : selectedProduct ? "Update Product" : "Create Product"}
           </button>

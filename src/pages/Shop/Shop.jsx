@@ -300,9 +300,9 @@ const Shop = () => {
               {products.map((p) => (
                 <div
                   key={p.id}
-                  className="bg-[#16181d] rounded-2xl border border-[#282c35] hover:border-[#f3c26b]/50 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#f3c26b]/5 transition-all duration-300 flex flex-col group"
+                  className="bg-[#16181d] rounded-2xl border border-[#282c35] hover:border-[#f3c26b]/50 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#f3c26b]/5 transition-all duration-300 flex flex-col group cursor-pointer"
                 >
-                  <div className="relative aspect-square bg-[#0f1013] overflow-hidden">
+                  <Link to={`/product/${p.slug}`} className="relative aspect-square bg-[#0f1013] overflow-hidden block">
                     {p.thumbnail ? (
                       <img
                         src={getImageUrl(p.thumbnail)}
@@ -319,20 +319,22 @@ const Shop = () => {
                         SALE
                       </span>
                     )}
-                  </div>
+                  </Link>
 
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
                       <span className="text-[11px] font-bold text-[#f3c26b] uppercase tracking-wider">
                         {p.category?.name || "General"}
                       </span>
-                      <h3 className="font-semibold text-white text-sm mt-0.5 line-clamp-1 group-hover:text-[#f3c26b] transition">
-                        {p.title}
-                      </h3>
+                      <Link to={`/product/${p.slug}`}>
+                        <h3 className="font-semibold text-white text-sm mt-0.5 line-clamp-1 group-hover:text-[#f3c26b] transition">
+                          {p.title}
+                        </h3>
+                      </Link>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between">
-                      <div>
+                      <Link to={`/product/${p.slug}`}>
                         {p.discountPrice ? (
                           <div className="flex items-baseline gap-1.5">
                             <span className="font-bold text-white text-base">৳{p.discountPrice}</span>
@@ -341,10 +343,14 @@ const Shop = () => {
                         ) : (
                           <span className="font-bold text-white text-base">৳{p.price}</span>
                         )}
-                      </div>
+                      </Link>
 
                       <button
-                        onClick={(e) => handleAddToCart(p, e)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          handleAddToCart(p, e);
+                        }}
                         className="p-2 rounded-xl bg-[#282c35] hover:bg-[#f3c26b] text-[#f3c26b] hover:text-slate-950 transition shadow-sm"
                         title="Add to cart"
                       >
