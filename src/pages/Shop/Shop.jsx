@@ -47,8 +47,8 @@ const Shop = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Sunford-Style 2-Tier Glassy & Light Blue Header */}
+    <div className="min-h-screen bg-[#0c0d10] text-slate-100 flex flex-col">
+      {/* Sunford-Style 2-Tier Glassy & Gold Header */}
       <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-sky-500/20 shadow-lg shadow-black/40 text-white">
         {/* Tier 1: Brand Logo + Elongated Search + Socials & Cart */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -194,6 +194,132 @@ const Shop = () => {
 
         {/* Main Body */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+          {/* Circular Category Showcase Strip - High-contrast Japanese Craft Aesthetic */}
+          <div className="mb-14 relative bg-gradient-to-b from-[#16181d] to-[#0f1013] border border-[#282c35] rounded-3xl p-6 sm:p-8 shadow-2xl">
+            {/* Header info */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b border-[#282c35]">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-bold text-[#f3c26b] uppercase tracking-widest bg-[#f3c26b]/10 px-3 py-1 rounded-full border border-[#f3c26b]/20 mb-1.5">
+                  <HiSparkles /> JAPAN STANDARD COLLECTIONS
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  Featured Product Categories
+                </h2>
+                <p className="text-xs text-slate-400 mt-1">
+                  Explore heavy-duty rechargeable gear, long-range searchlights, and high-lumen flashlights
+                </p>
+              </div>
+
+              {selectedCategory && (
+                <button
+                  onClick={() => {
+                    setSelectedCategory("");
+                    setPage(1);
+                  }}
+                  className="self-start sm:self-center text-xs font-bold text-slate-950 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] px-4 py-2 rounded-xl shadow-md transition"
+                >
+                  Show All Products ✕
+                </button>
+              )}
+            </div>
+
+            {/* Circular Category Items Row */}
+            <div className="flex items-start gap-5 sm:gap-8 overflow-x-auto pb-4 pt-2 scrollbar-none justify-start md:justify-center">
+              {/* "ALL" Item */}
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("");
+                  setPage(1);
+                }}
+                className="flex flex-col items-center text-center group shrink-0 focus:outline-none transition"
+              >
+                <div
+                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center p-4 transition-all duration-300 relative ${
+                    selectedCategory === ""
+                      ? "bg-white ring-4 ring-[#f3c26b] shadow-xl shadow-[#f3c26b]/30 scale-105"
+                      : "bg-[#1f2229] border-2 border-[#282c35] hover:border-[#f3c26b]/60 hover:bg-[#282c35] shadow-lg"
+                  }`}
+                >
+                  <img
+                    src="/SunStarLogo.png"
+                    alt="All Products"
+                    className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow transition-transform duration-300 group-hover:scale-110"
+                  />
+                  {selectedCategory === "" && (
+                    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#f3c26b] text-slate-950 text-[10px] font-black flex items-center justify-center shadow">
+                      ✓
+                    </span>
+                  )}
+                </div>
+                <h4
+                  className={`mt-3.5 text-xs sm:text-sm font-extrabold tracking-tight transition ${
+                    selectedCategory === ""
+                      ? "text-[#f3c26b]"
+                      : "text-slate-200 group-hover:text-[#f3c26b]"
+                  }`}
+                >
+                  All Products
+                </h4>
+                <span className="text-[11px] font-semibold text-slate-400 bg-[#0f1013] border border-[#282c35] px-2.5 py-0.5 rounded-full mt-1">
+                  {total || products.length} products
+                </span>
+              </button>
+
+              {/* Dynamic Categories */}
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat.id;
+                const count = cat._count?.products ?? 0;
+                const representativeImage =
+                  cat.products?.[0]?.thumbnail || "/SunStarLogo.png";
+
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(isSelected ? "" : cat.id);
+                      setPage(1);
+                    }}
+                    className="flex flex-col items-center text-center group shrink-0 focus:outline-none transition"
+                  >
+                    <div
+                      className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center p-3.5 transition-all duration-300 relative ${
+                        isSelected
+                          ? "bg-white ring-4 ring-[#f3c26b] shadow-xl shadow-[#f3c26b]/30 scale-105"
+                          : "bg-white/95 dark:bg-[#1a1c23] border-2 border-[#282c35] hover:border-[#f3c26b]/60 hover:shadow-lg hover:shadow-[#f3c26b]/15"
+                      }`}
+                    >
+                      <img
+                        src={getImageUrl(representativeImage)}
+                        alt={cat.name}
+                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-sm"
+                      />
+                      {isSelected && (
+                        <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#f3c26b] text-slate-950 text-[10px] font-black flex items-center justify-center shadow">
+                          ✓
+                        </span>
+                      )}
+                    </div>
+                    <h4
+                      className={`mt-3.5 text-xs sm:text-sm font-extrabold tracking-tight transition max-w-[7.5rem] truncate ${
+                        isSelected
+                          ? "text-[#f3c26b]"
+                          : "text-slate-200 group-hover:text-[#f3c26b]"
+                      }`}
+                      title={cat.name}
+                    >
+                      {cat.name}
+                    </h4>
+                    <span className="text-[11px] font-semibold text-slate-400 bg-[#0f1013] border border-[#282c35] px-2.5 py-0.5 rounded-full mt-1">
+                      {count} {count === 1 ? "product" : "products"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Premium Sunstar Hero Banner - Inspired by 'Brighter than ever' */}
           <div className="relative rounded-3xl overflow-hidden mb-10 shadow-2xl bg-[#0f1013] text-white border border-[#282c35]">
             {/* Subtle Warm Gold Radial Backlight */}
