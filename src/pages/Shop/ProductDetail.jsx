@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { HiArrowLeft, HiShoppingCart, HiShieldCheck, HiSparkles, HiCheckCircle } from "react-icons/hi";
+import { HiArrowLeft, HiPhone, HiShieldCheck, HiSparkles, HiCheckCircle } from "react-icons/hi";
+import { FaWhatsapp } from "react-icons/fa";
 import api from "../../config/api";
-import useCartStore from "../../store/cartStore";
-import showToast from "../../utils/toast";
 import { getImageUrl } from "../../utils/getImageUrl";
 
 const ProductDetail = () => {
@@ -11,8 +10,6 @@ const ProductDetail = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(null);
-  const [quantity, setQuantity] = useState(1);
-  const { addToCart } = useCartStore();
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -31,12 +28,6 @@ const ProductDetail = () => {
     };
     fetchProduct();
   }, [slug]);
-
-  const handleAddToCart = () => {
-    if (!product) return;
-    addToCart(product, quantity);
-    showToast(`Added ${quantity} x ${product.title} to your cart!`, "success");
-  };
 
   if (loading) {
     return (
@@ -207,37 +198,33 @@ const ProductDetail = () => {
               </div>
             </div>
 
-            {/* Actions: Quantity + Add to Cart */}
-            <div className="mt-8 border-t border-[#282c35] pt-6 flex flex-col sm:flex-row items-center gap-4">
-              <div className="flex items-center bg-[#0f1013] border border-[#282c35] rounded-xl overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="px-4 py-3 hover:bg-[#282c35] text-slate-300 font-bold transition"
+            {/* Dealer Inquiry & Contact Actions */}
+            <div className="mt-8 border-t border-[#282c35] pt-6 space-y-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a
+                  href={`https://wa.me/8801800786782?text=${encodeURIComponent(
+                    `Hello Sunstar, I would like to inquire about: ${product.title}${product.sku ? ` (SKU: ${product.sku})` : ""}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-extrabold py-3.5 px-6 rounded-xl transition shadow-lg shadow-[#f3c26b]/15 flex items-center justify-center gap-2 text-sm"
                 >
-                  -
-                </button>
-                <span className="px-5 py-3 text-sm font-bold text-white min-w-[3rem] text-center">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
-                  className="px-4 py-3 hover:bg-[#282c35] text-slate-300 font-bold transition"
-                >
-                  +
-                </button>
-              </div>
+                  <FaWhatsapp className="text-lg" />
+                  Inquire on WhatsApp
+                </a>
 
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                disabled={product.stock <= 0}
-                className="flex-1 w-full bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] disabled:opacity-50 text-slate-950 font-extrabold py-3.5 px-6 rounded-xl transition shadow-lg shadow-[#f3c26b]/10 flex items-center justify-center gap-2"
-              >
-                <HiShoppingCart className="text-xl" />
-                Add to Cart
-              </button>
+                <a
+                  href="tel:+8801800786782"
+                  className="sm:w-auto bg-[#0f1013] hover:bg-[#1f2229] border border-[#282c35] hover:border-[#f3c26b]/60 text-white font-bold py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2 text-sm"
+                >
+                  <HiPhone className="text-[#f3c26b] text-lg" />
+                  Call Dealer
+                </a>
+              </div>
+              <p className="text-[11px] text-slate-400 text-center sm:text-left">
+                Interested in wholesale or retail availability? Reach us at{" "}
+                <span className="text-[#f3c26b] font-semibold">+880 1800-SUNSTAR (786782)</span>.
+              </p>
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  HiShoppingCart,
+  HiEye,
   HiSearch,
   HiStar,
   HiSparkles,
@@ -21,15 +21,12 @@ import { FaFacebookF, FaYoutube, FaWhatsapp, FaShieldAlt } from "react-icons/fa"
 import { BiShieldQuarter } from "react-icons/bi";
 import useProducts from "../../hooks/useProducts";
 import useCategory from "../../hooks/useCategory";
-import useCartStore from "../../store/cartStore";
-import showToast from "../../utils/toast";
 import { getImageUrl } from "../../utils/getImageUrl";
 import sunstarLogo from "../../assets/SunStarLogo.png";
 
 const Shop = () => {
   const { products, loading, total, fetchProducts } = useProducts();
   const { categories, getCategories } = useCategory();
-  const { addToCart, getTotalItems } = useCartStore();
 
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -48,10 +45,9 @@ const Shop = () => {
     });
   }, [page, search, selectedCategory, fetchProducts]);
 
-  const handleAddToCart = (product, e) => {
-    e.preventDefault();
-    addToCart(product, 1);
-    showToast(`Added ${product.title} to cart!`, "success");
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -138,15 +134,16 @@ const Shop = () => {
                 Dashboard
               </Link>
 
-              {/* Cart Button */}
-              <div className="relative cursor-pointer p-2 rounded-xl bg-[#16181d] hover:bg-[#f3c26b]/20 border border-[#282c35] text-[#f3c26b] transition">
-                <HiShoppingCart className="text-xl" />
-                {getTotalItems() > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] text-slate-950 text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md">
-                    {getTotalItems()}
-                  </span>
-                )}
-              </div>
+              {/* Direct Inquiry Button (Replaces Cart) */}
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact-section")}
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 text-xs font-extrabold shadow-md shadow-[#f3c26b]/15 transition cursor-pointer"
+                title="Contact & Dealer Inquiry"
+              >
+                <HiPhone className="text-sm shrink-0" />
+                <span className="hidden sm:inline">Inquire</span>
+              </button>
             </div>
           </div>
 
@@ -188,11 +185,9 @@ const Shop = () => {
               ))}
 
               <button
-                onClick={() => {
-                  setSelectedCategory("");
-                  setPage(1);
-                }}
-                className="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-400 hover:text-[#f3c26b] transition hidden sm:block"
+                type="button"
+                onClick={() => scrollToSection("contact-section")}
+                className="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-400 hover:text-[#f3c26b] transition hidden sm:block cursor-pointer"
               >
                 CONTACT
               </button>
@@ -245,22 +240,16 @@ const Shop = () => {
                 <div className="pt-3 flex flex-wrap gap-4">
                   <button
                     type="button"
-                    onClick={() => {
-                      const el = document.getElementById("catalog-section");
-                      if (el) el.scrollIntoView({ behavior: "smooth" });
-                    }}
+                    onClick={() => scrollToSection("catalog-section")}
                     className="bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-xl shadow-[#f3c26b]/20 transition flex items-center gap-2 cursor-pointer"
                   >
-                    <span>Shop Best Deals</span>
+                    <span>Explore Product Catalog</span>
                     <HiArrowRight className="text-base" />
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => {
-                      const el = document.getElementById("category-showcase");
-                      if (el) el.scrollIntoView({ behavior: "smooth" });
-                    }}
+                    onClick={() => scrollToSection("category-showcase")}
                     className="border border-[#282c35] hover:border-[#f3c26b] bg-[#16181d]/80 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
                   >
                     <span>Browse Categories</span>
@@ -277,7 +266,7 @@ const Shop = () => {
                     🌧️ IP65 Water Resistant
                   </span>
                   <span className="flex items-center gap-1 bg-[#16181d] px-3 py-1.5 rounded-lg border border-[#282c35]">
-                    📦 Cash on Delivery Available
+                    🛡️ Official 1-Year Warranty
                   </span>
                 </div>
               </div>
@@ -286,7 +275,7 @@ const Shop = () => {
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
                 <div className="bg-[#16181d]/95 backdrop-blur-xl border border-[#f3c26b]/30 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-sm w-full text-center space-y-4 relative">
                   <div className="absolute -top-3 right-6 bg-gradient-to-r from-red-600 to-amber-600 text-white font-black text-[10px] tracking-wider uppercase px-3 py-1 rounded-full shadow-md">
-                    HOT PROMOTION
+                    FLAGSHIP MODEL
                   </div>
 
                   {products.length > 0 && products[0].thumbnail ? (
@@ -322,19 +311,24 @@ const Shop = () => {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (products.length > 0) {
-                        const el = document.getElementById("catalog-section");
-                        if (el) el.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }}
-                    className="w-full bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs py-3 px-5 rounded-xl transition shadow-lg shadow-[#f3c26b]/20 flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>View Product Details</span>
-                    <span>→</span>
-                  </button>
+                  {products.length > 0 ? (
+                    <Link
+                      to={`/product/${products[0].slug}`}
+                      className="w-full bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs py-3 px-5 rounded-xl transition shadow-lg shadow-[#f3c26b]/20 flex items-center justify-center gap-2"
+                    >
+                      <span>View Product Details</span>
+                      <span>→</span>
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("catalog-section")}
+                      className="w-full bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs py-3 px-5 rounded-xl transition shadow-lg shadow-[#f3c26b]/20 flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <span>View Product Catalog</span>
+                      <span>→</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -623,17 +617,13 @@ const Shop = () => {
                           )}
                         </Link>
 
-                        <button
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            handleAddToCart(p, e);
-                          }}
+                        <Link
+                          to={`/product/${p.slug}`}
                           className="p-2 rounded-xl bg-[#282c35] hover:bg-[#f3c26b] text-[#f3c26b] hover:text-slate-950 transition shadow-sm"
-                          title="Add to cart"
+                          title="View product details"
                         >
-                          <HiShoppingCart className="text-lg" />
-                        </button>
+                          <HiEye className="text-lg" />
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -677,10 +667,11 @@ const Shop = () => {
                       View Details <HiArrowRight />
                     </Link>
                     <button
-                      onClick={(e) => handleAddToCart(products[0], e)}
-                      className="border border-[#282c35] hover:border-[#f3c26b] bg-[#0f1013] text-white text-xs font-bold px-5 py-3 rounded-xl transition flex items-center gap-2"
+                      type="button"
+                      onClick={() => scrollToSection("contact-section")}
+                      className="border border-[#282c35] hover:border-[#f3c26b] bg-[#0f1013] text-white text-xs font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer"
                     >
-                      <HiShoppingCart /> Quick Add
+                      <HiPhone className="text-[#f3c26b]" /> Dealer Inquiry
                     </button>
                   </div>
                 </div>
@@ -843,7 +834,7 @@ const Shop = () => {
         </main>
 
         {/* Comprehensive E-Commerce Footer */}
-        <footer className="bg-[#090a0c] border-t border-[#282c35] text-slate-400">
+        <footer id="contact-section" className="bg-[#090a0c] border-t border-[#282c35] text-slate-400 scroll-mt-24">
           {/* Top Footer Columns */}
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {/* Col 1: Brand & Bio */}
@@ -971,7 +962,7 @@ const Shop = () => {
                 <span>•</span>
                 <span className="hover:text-[#f3c26b] cursor-pointer">Terms of Service</span>
                 <span>•</span>
-                <span className="hover:text-[#f3c26b] cursor-pointer">Cash on Delivery</span>
+                <span className="hover:text-[#f3c26b] cursor-pointer">Official Product Catalog</span>
               </div>
             </div>
           </div>
