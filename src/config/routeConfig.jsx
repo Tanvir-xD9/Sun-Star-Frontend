@@ -10,6 +10,7 @@ import AdminProducts from "../pages/Products/AdminProducts";
 import CreateProduct from "../pages/Products/CreateProduct";
 import Shop from "../pages/Shop/Shop";
 import ProductDetail from "../pages/Shop/ProductDetail";
+import Video from "../pages/Landing/Videos/Video";
 
 export const publicRoutes = [
   {
@@ -23,6 +24,10 @@ export const publicRoutes = [
   {
     path: "/product/:slug",
     element: ProductDetail,
+  },
+  {
+    path: "/videos",
+    element: Video,
   },
   {
     path: "/sunstar-admin",

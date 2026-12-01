@@ -21,13 +21,17 @@ import { FaFacebookF, FaYoutube, FaWhatsapp, FaShieldAlt } from "react-icons/fa"
 import { BiShieldQuarter } from "react-icons/bi";
 import useProducts from "../../hooks/useProducts";
 import useCategory from "../../hooks/useCategory";
+import useVideos from "../../hooks/useVideos";
+import VideoCard from "../Landing/Videos/VideoCard";
 import { getImageUrl } from "../../utils/getImageUrl";
 import sunstarLogo from "../../assets/SunStarLogo.png";
 
 const Shop = () => {
   const { products, loading, total, fetchProducts } = useProducts();
   const { categories, getCategories } = useCategory();
+  const { getVideos } = useVideos();
 
+  const [videos, setVideos] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [page, setPage] = useState(1);
@@ -35,6 +39,16 @@ const Shop = () => {
   useEffect(() => {
     getCategories();
   }, [getCategories]);
+
+  useEffect(() => {
+    const loadVideos = async () => {
+      const res = await getVideos({ page: 1, limit: 3 });
+      if (res.success) {
+        setVideos(res.data || []);
+      }
+    };
+    loadVideos();
+  }, []);
 
   useEffect(() => {
     fetchProducts({
@@ -175,6 +189,13 @@ const Shop = () => {
                   <HiChevronDown className="text-[10px] opacity-60" />
                 </button>
               ))}
+
+              <Link
+                to="/videos"
+                className="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d] transition"
+              >
+                VIDEOS
+              </Link>
 
               <button
                 type="button"
@@ -823,6 +844,38 @@ const Shop = () => {
               </div>
             </div>
           </div>
+          {/* Product Videos & Demos Section */}
+          {videos.length > 0 && (
+            <div className="mb-16">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                  <span className="text-xs font-bold text-[#f3c26b] uppercase tracking-widest bg-[#f3c26b]/15 px-3 py-1 rounded-full">
+                    Video Showcase
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white mt-2">
+                    Product Videos & Demos
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                    See Sunstar flashlights and searchlights in real-world action
+                  </p>
+                </div>
+
+                <Link
+                  to="/videos"
+                  className="self-start sm:self-auto bg-[#16181d] hover:bg-[#f3c26b] text-[#f3c26b] hover:text-slate-950 border border-[#282c35] hover:border-[#f3c26b] text-xs font-extrabold px-5 py-2.5 rounded-xl transition flex items-center gap-2"
+                >
+                  <span>View All Videos</span>
+                  <HiArrowRight />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {videos.map((video) => (
+                  <VideoCard key={video.id} video={video} />
+                ))}
+              </div>
+            </div>
+          )}
         </main>
 
         {/* Comprehensive E-Commerce Footer */}
