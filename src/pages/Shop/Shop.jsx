@@ -126,14 +126,6 @@ const Shop = () => {
                 </a>
               </div>
 
-              {/* Merchant Dashboard */}
-              <Link
-                to="/dashboard/products"
-                className="text-xs font-semibold text-[#f3c26b] hover:text-[#fbe6ba] transition hidden lg:block"
-              >
-                Dashboard
-              </Link>
-
               {/* Direct Inquiry Button (Replaces Cart) */}
               <button
                 type="button"
@@ -917,11 +909,6 @@ const Shop = () => {
                   <a href="#guide" onClick={(e) => e.preventDefault()} className="hover:text-[#f3c26b] transition">
                     Battery Care & Safety Manual
                   </a>
-                </li>
-                <li>
-                  <Link to="/dashboard/products" className="hover:text-[#f3c26b] transition font-semibold text-[#f3c26b]">
-                    Merchant Dashboard
-                  </Link>
                 </li>
               </ul>
             </div>

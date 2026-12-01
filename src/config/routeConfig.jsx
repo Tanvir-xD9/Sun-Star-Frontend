@@ -27,7 +27,7 @@ export const publicRoutes = [
     element: ProductDetail,
   },
   {
-    path: "/login",
+    path: "/sunstar-admin",
     element: Login,
   },
 ];

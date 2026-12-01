@@ -18,7 +18,7 @@ import {
 
 const ProtectedRoute = ({ children }) => {
   const { isLoggedIn, authUser } = useAuthStore();
-  if (!isLoggedIn) return <Navigate to="/login" replace />;
+  if (!isLoggedIn) return <Navigate to="/sunstar-admin" replace />;
   return children;
 };
 
@@ -34,7 +34,7 @@ const AppRoutes = () => {
             path={path}
             element={
               isLoggedIn &&
-              (path === "/" || path === "/login" || path === "/register") ? (
+              (path === "/" || path === "/sunstar-admin") ? (
                 <Navigate to={`/dashboard/${authUser?.role}`} replace />
               ) : (
                 <Element />
