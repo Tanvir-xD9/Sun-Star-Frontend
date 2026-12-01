@@ -1,8 +1,6 @@
 import Login from "../pages/auth/Login";
 import Categories from "../pages/Categories/Categories";
 import AdminDashboard from "../pages/Dashboard/AdminDashboard";
-import ModeratorDashboard from "../pages/Dashboard/ModeratorDashboard";
-import ReporterDashboard from "../pages/Dashboard/ReporterDashboard";
 import AccessDenied from "../pages/Landing/AccessDenied";
 import NotFound from "../pages/Landing/NotFound";
 import PublishVideos from "../pages/PubishVideos/PublishVideos";
@@ -36,8 +34,6 @@ const Empty = () => <div></div>;
 
 export const protectedRoutes = [
   { path: "/dashboard/ADMIN", element: () => <AdminDashboard /> },
-  { path: "/dashboard/MODERATOR", element: () => <ModeratorDashboard /> },
-  { path: "/dashboard/REPORTER", element: () => <ReporterDashboard /> },
   { path: "/dashboard/products", element: () => <AdminProducts /> },
   { path: "/dashboard/products/create", element: () => <CreateProduct /> },
   { path: "/dashboard/categories", element: () => <Categories /> },

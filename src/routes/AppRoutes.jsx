@@ -18,7 +18,9 @@ import {
 
 const ProtectedRoute = ({ children }) => {
   const { isLoggedIn, authUser } = useAuthStore();
-  if (!isLoggedIn) return <Navigate to="/sunstar-admin" replace />;
+  if (!isLoggedIn || authUser?.role !== "ADMIN") {
+    return <Navigate to="/sunstar-admin" replace />;
+  }
   return children;
 };
 

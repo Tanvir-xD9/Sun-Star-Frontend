@@ -10,7 +10,7 @@ const CreateUsers = ({ open, setOpen, selectedUser, onSuccess }) => {
     name: "",
     userName: "",
     password: "",
-    role: "REPORTER",
+    role: "ADMIN",
     contact: "",
     isActive: true,
   });
@@ -21,7 +21,7 @@ const CreateUsers = ({ open, setOpen, selectedUser, onSuccess }) => {
         name: selectedUser.name || "",
         userName: selectedUser.userName || "",
         password: "",
-        role: selectedUser.role || "REPORTER",
+        role: "ADMIN",
         contact: selectedUser.contact || "",
         isActive: selectedUser.isActive,
       });
@@ -30,7 +30,7 @@ const CreateUsers = ({ open, setOpen, selectedUser, onSuccess }) => {
         name: "",
         userName: "",
         password: "",
-        role: "REPORTER",
+        role: "ADMIN",
         contact: "",
         isActive: true,
       });
@@ -161,8 +161,7 @@ const CreateUsers = ({ open, setOpen, selectedUser, onSuccess }) => {
               })
             }
           >
-            <option value="MODERATOR">MODERATOR</option>
-            <option value="REPORTER">REPORTER</option>
+            <option value="ADMIN">ADMIN</option>
           </select>
         </div>
 
