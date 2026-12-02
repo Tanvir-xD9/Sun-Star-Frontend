@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   HiEye,
   HiSearch,
@@ -8,6 +9,9 @@ import {
   HiShieldCheck,
   HiLightningBolt,
   HiChevronDown,
+  HiChevronLeft,
+  HiChevronRight,
+  HiChevronUp,
   HiCheckCircle,
   HiTruck,
   HiClock,
@@ -23,6 +27,7 @@ import useProducts from "../../hooks/useProducts";
 import useCategory from "../../hooks/useCategory";
 import useVideos from "../../hooks/useVideos";
 import VideoCard from "../Landing/Videos/VideoCard";
+import showToast from "../../utils/toast";
 import { getImageUrl } from "../../utils/getImageUrl";
 import sunstarLogo from "../../assets/SunStarLogo.png";
 
@@ -35,6 +40,33 @@ const Shop = () => {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [page, setPage] = useState(1);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 300);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const featuredSlides = products.filter((p) => p.isFeatured);
+  const heroSlides = (featuredSlides.length > 0 ? featuredSlides : products).slice(0, 5);
+
+  useEffect(() => {
+    if (heroSlides.length <= 1 || isHeroPaused) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [heroSlides.length, isHeroPaused]);
+
+  useEffect(() => {
+    if (activeSlide >= heroSlides.length) {
+      setActiveSlide(0);
+    }
+  }, [heroSlides.length, activeSlide]);
 
   useEffect(() => {
     getCategories();
@@ -208,144 +240,171 @@ const Shop = () => {
           </div>
         </header>
 
-        {/* Main Body */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
-          {/* ================= 1. PREMIUM TOP HERO SECTION ================= */}
-          <section className="relative rounded-3xl overflow-hidden mb-12 sm:mb-14 shadow-2xl bg-gradient-to-br from-[#16181d] via-[#0f1013] to-[#0c0d10] text-white border border-[#282c35]">
-            {/* Subtle Warm Gold Radial Backlight Glows */}
-            <div className="absolute -top-20 -right-20 w-[34rem] h-[34rem] bg-[#f3c26b]/15 rounded-full blur-[120px] pointer-events-none"></div>
-            <div className="absolute -bottom-10 left-1/3 w-80 h-80 bg-[#f3c26b]/10 rounded-full blur-[90px] pointer-events-none"></div>
+        {/* ================= 1. FULL-WIDTH DYNAMIC HERO SLIDER ================= */}
+        <section
+          onMouseEnter={() => setIsHeroPaused(true)}
+          onMouseLeave={() => setIsHeroPaused(false)}
+          className="relative w-full min-h-[72vh] lg:min-h-[80vh] flex items-center overflow-hidden bg-gradient-to-br from-[#16181d] via-[#0f1013] to-[#0c0d10] border-b border-[#282c35] text-white"
+        >
+          {/* Ambient Gold Backlight Glows */}
+          <div className="absolute -top-24 right-1/4 w-[36rem] h-[36rem] bg-[#f3c26b]/15 rounded-full blur-[130px] pointer-events-none" />
+          <div className="absolute -bottom-20 left-1/4 w-96 h-96 bg-[#f3c26b]/10 rounded-full blur-[110px] pointer-events-none" />
 
-            <div className="relative z-10 px-6 sm:px-12 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Left Column: High-Converting Value Pitch */}
-              <div className="lg:col-span-7 space-y-5">
-                <div className="inline-flex items-center gap-2 bg-[#f3c26b]/15 border border-[#f3c26b]/30 text-[#f3c26b] text-xs font-bold px-4 py-1.5 rounded-full tracking-wider uppercase backdrop-blur-md">
-                  <HiSparkles className="text-sm text-[#f3c26b]" />
-                  <span>Japan Technology Rechargeable Gear • Direct Factory Offers</span>
-                </div>
+          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+            {heroSlides.length > 0 ? (
+              <AnimatePresence mode="wait">
+                {(() => {
+                  const slide = heroSlides[activeSlide] || heroSlides[0];
+                  return (
+                    <motion.div
+                      key={slide.id}
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -24 }}
+                      transition={{ duration: 0.4, ease: "easeOut" }}
+                      className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+                    >
+                      {/* Left Column: Product Pitch */}
+                      <div className="lg:col-span-6 space-y-5">
+                        <div className="inline-flex items-center gap-2 bg-[#f3c26b]/15 border border-[#f3c26b]/30 text-[#f3c26b] text-xs font-bold px-4 py-1.5 rounded-full tracking-wider uppercase backdrop-blur-md">
+                          <HiSparkles className="text-sm text-[#f3c26b]" />
+                          <span>
+                            {slide.category?.name || "Japan Technology"} • Featured Showcase
+                          </span>
+                        </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-white">
-                  Extreme Brightness. <br />
-                  <span className="bg-gradient-to-r from-[#fbe6ba] via-[#f3c26b] to-[#caa043] bg-clip-text text-transparent drop-shadow-sm">
-                    Unstoppable Endurance.
-                  </span>
+                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-white">
+                          {slide.title}
+                        </h1>
+
+                        <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl line-clamp-3">
+                          {slide.description ||
+                            "Engineered to Japanese standards with ultra-bright illumination, rechargeable lithium power, and heavy-duty durability."}
+                        </p>
+
+                        {/* Price & Discount */}
+                        <div className="flex items-baseline gap-3 pt-1">
+                          <span className="text-3xl sm:text-4xl font-black text-[#f3c26b]">
+                            ৳{slide.discountPrice || slide.price}
+                          </span>
+                          {slide.discountPrice && (
+                            <>
+                              <span className="text-lg text-slate-500 line-through">
+                                ৳{slide.price}
+                              </span>
+                              <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                                Save ৳{Math.round(slide.price - slide.discountPrice)}
+                              </span>
+                            </>
+                          )}
+                        </div>
+
+                        {/* CTA Buttons */}
+                        <div className="pt-2 flex flex-wrap gap-4">
+                          <Link
+                            to={`/product/${slide.slug}`}
+                            className="bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-xl shadow-[#f3c26b]/20 transition flex items-center gap-2"
+                          >
+                            <span>View Product Details</span>
+                            <HiArrowRight className="text-base" />
+                          </Link>
+
+                          <button
+                            type="button"
+                            onClick={() => scrollToSection("catalog-section")}
+                            className="border border-[#282c35] hover:border-[#f3c26b] bg-[#16181d]/80 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
+                          >
+                            <span>Explore All Products</span>
+                            <span>↓</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Right Column: Large Product Showcase */}
+                      <div className="lg:col-span-6 flex justify-center lg:justify-end">
+                        <Link
+                          to={`/product/${slide.slug}`}
+                          className="relative w-full max-w-lg aspect-[4/3] rounded-3xl bg-[#16181d]/90 border border-[#f3c26b]/30 p-6 sm:p-8 shadow-2xl flex items-center justify-center overflow-hidden group"
+                        >
+                          <div className="absolute inset-0 bg-gradient-to-tr from-[#f3c26b]/10 via-transparent to-transparent pointer-events-none" />
+                          <img
+                            src={getImageUrl(slide.thumbnail || "/SunStarLogo.png")}
+                            alt={slide.title}
+                            className="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition duration-500"
+                          />
+                          {slide.discountPrice && (
+                            <span className="absolute top-4 left-4 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] text-slate-950 text-[11px] font-black px-3 py-1 rounded-full shadow-lg">
+                              FEATURED OFFER
+                            </span>
+                          )}
+                        </Link>
+                      </div>
+                    </motion.div>
+                  );
+                })()}
+              </AnimatePresence>
+            ) : (
+              <div className="text-center py-16 space-y-4">
+                <h1 className="text-4xl sm:text-6xl font-black text-white">
+                  Extreme Brightness.{" "}
+                  <span className="text-[#f3c26b]">Unstoppable Endurance.</span>
                 </h1>
-
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
-                  Say goodbye to dim flashlights and short battery life. Get heavy-duty rechargeable illumination engineered to cut through 1,000 meters of pitch-black darkness with 24-hour power backup.
+                <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
+                  Japanese-standard rechargeable flashlights, searchlights, and power gear.
                 </p>
-
-                {/* Social Proof & Trust Strip */}
-                <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-300 pt-1">
-                  <div className="flex items-center gap-1.5 text-amber-400">
-                    <div className="flex text-amber-400">★★★★★</div>
-                    <span className="text-white font-bold">4.9/5</span>
-                    <span className="text-slate-400">(2,400+ Verified Buyers)</span>
-                  </div>
-                  <span className="hidden sm:inline text-slate-600">•</span>
-                  <div className="flex items-center gap-1.5 text-emerald-400">
-                    <HiShieldCheck className="text-base" />
-                    <span>100% Genuine Japan Standard</span>
-                  </div>
-                </div>
-
-                {/* Primary CTA Buttons */}
-                <div className="pt-3 flex flex-wrap gap-4">
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection("catalog-section")}
-                    className="bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs sm:text-sm px-7 py-3.5 rounded-xl shadow-xl shadow-[#f3c26b]/20 transition flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>Explore Product Catalog</span>
-                    <HiArrowRight className="text-base" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection("category-showcase")}
-                    className="border border-[#282c35] hover:border-[#f3c26b] bg-[#16181d]/80 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>Browse Categories</span>
-                    <span>↓</span>
-                  </button>
-                </div>
-
-                {/* Value Micro-Pills */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2 text-[11px] text-slate-400">
-                  <span className="flex items-center gap-1 bg-[#16181d] px-3 py-1.5 rounded-lg border border-[#282c35]">
-                    ⚡ USB Type-C Fast Charge
-                  </span>
-                  <span className="flex items-center gap-1 bg-[#16181d] px-3 py-1.5 rounded-lg border border-[#282c35]">
-                    🌧️ IP65 Water Resistant
-                  </span>
-                  <span className="flex items-center gap-1 bg-[#16181d] px-3 py-1.5 rounded-lg border border-[#282c35]">
-                    🛡️ Official 1-Year Warranty
-                  </span>
-                </div>
               </div>
+            )}
+          </div>
 
-              {/* Right Column: Hero Showcase Visual Card */}
-              <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="bg-[#16181d]/95 backdrop-blur-xl border border-[#f3c26b]/30 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-sm w-full text-center space-y-4 relative">
-                  <div className="absolute -top-3 right-6 bg-gradient-to-r from-red-600 to-amber-600 text-white font-black text-[10px] tracking-wider uppercase px-3 py-1 rounded-full shadow-md">
-                    FLAGSHIP MODEL
-                  </div>
+          {/* Left / Right Slide Controls */}
+          {heroSlides.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlide(
+                    (prev) => (prev - 1 + heroSlides.length) % heroSlides.length,
+                  )
+                }
+                className="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#16181d]/80 hover:bg-[#f3c26b] text-white hover:text-slate-950 border border-[#282c35] items-center justify-center transition shadow-lg cursor-pointer"
+                aria-label="Previous slide"
+              >
+                <HiChevronLeft className="text-2xl" />
+              </button>
 
-                  {products.length > 0 && products[0].thumbnail ? (
-                    <div className="relative aspect-square max-w-[220px] mx-auto rounded-2xl bg-[#0f1013] border border-[#282c35] p-3 flex items-center justify-center overflow-hidden group">
-                      <img
-                        src={getImageUrl(products[0].thumbnail)}
-                        alt={products[0].title}
-                        className="w-full h-full object-contain group-hover:scale-105 transition duration-300 drop-shadow-md"
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-[#f3c26b] to-[#caa043] flex items-center justify-center text-slate-950 text-4xl font-black shadow-lg shadow-[#f3c26b]/30">
-                      🔦
-                    </div>
-                  )}
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlide((prev) => (prev + 1) % heroSlides.length)
+                }
+                className="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#16181d]/80 hover:bg-[#f3c26b] text-white hover:text-slate-950 border border-[#282c35] items-center justify-center transition shadow-lg cursor-pointer"
+                aria-label="Next slide"
+              >
+                <HiChevronRight className="text-2xl" />
+              </button>
 
-                  <div>
-                    <span className="text-[11px] font-bold text-[#f3c26b] uppercase tracking-wider">
-                      {products.length > 0 ? products[0].category?.name || "Featured Flagship" : "Featured Flagship"}
-                    </span>
-                    <h3 className="font-extrabold text-white text-base mt-1 line-clamp-1">
-                      {products.length > 0 ? products[0].title : "High Power Telescopic Flashlight"}
-                    </h3>
-                    <div className="flex items-baseline justify-center gap-2 mt-2">
-                      <span className="text-2xl font-black text-white">
-                        ৳{products.length > 0 ? products[0].discountPrice || products[0].price : "1,500"}
-                      </span>
-                      {products.length > 0 && products[0].discountPrice && (
-                        <span className="text-xs text-slate-500 line-through">
-                          ৳{products[0].price}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {products.length > 0 ? (
-                    <Link
-                      to={`/product/${products[0].slug}`}
-                      className="w-full bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs py-3 px-5 rounded-xl transition shadow-lg shadow-[#f3c26b]/20 flex items-center justify-center gap-2"
-                    >
-                      <span>View Product Details</span>
-                      <span>→</span>
-                    </Link>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection("catalog-section")}
-                      className="w-full bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-black text-xs py-3 px-5 rounded-xl transition shadow-lg shadow-[#f3c26b]/20 flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <span>View Product Catalog</span>
-                      <span>→</span>
-                    </button>
-                  )}
-                </div>
+              {/* Bottom Dot Indicators */}
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+                {heroSlides.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === activeSlide
+                        ? "w-8 bg-[#f3c26b] shadow-md shadow-[#f3c26b]/40"
+                        : "w-2.5 bg-slate-600 hover:bg-slate-400"
+                    }`}
+                  />
+                ))}
               </div>
-            </div>
-          </section>
+            </>
+          )}
+        </section>
+
+        {/* Main Body */}
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full">
 
           {/* ================= 2. CIRCULAR CATEGORY SHOWCASE STRIP ================= */}
           <div id="category-showcase" className="mb-14 scroll-mt-28 relative bg-gradient-to-b from-[#16181d] to-[#0f1013] border border-[#282c35] rounded-3xl p-6 sm:p-8 shadow-2xl">
@@ -876,137 +935,248 @@ const Shop = () => {
               </div>
             </div>
           )}
+          {/* Visit Our Showroom / Store Location Map */}
+          <section className="mb-16 bg-[#16181d] border border-[#282c35] rounded-3xl p-6 sm:p-10 shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left Column: Showroom Details */}
+              <div className="lg:col-span-5 space-y-4">
+                <span className="inline-block text-xs font-bold text-[#f3c26b] uppercase tracking-widest bg-[#f3c26b]/15 px-3 py-1 rounded-full">
+                  Store Location
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-black text-white">
+                  Visit Our Showroom
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Experience Sunstar rechargeable flashlights, searchlights, and headlamps in person. Our team is ready to assist with retail and wholesale inquiries.
+                </p>
+
+                <div className="space-y-3 pt-2 text-xs text-slate-300">
+                  <div className="flex items-start gap-3 bg-[#0f1013] p-3.5 rounded-xl border border-[#282c35]">
+                    <HiLocationMarker className="text-[#f3c26b] text-lg shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-bold text-white">Sunstar® Official Showroom</p>
+                      <p className="text-slate-400 mt-0.5">Dhaka, Bangladesh</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 bg-[#0f1013] p-3.5 rounded-xl border border-[#282c35]">
+                    <HiClock className="text-[#f3c26b] text-lg shrink-0" />
+                    <span>Sat – Thu: 10:00 AM – 8:00 PM</span>
+                  </div>
+
+                  <div className="flex items-center gap-3 bg-[#0f1013] p-3.5 rounded-xl border border-[#282c35]">
+                    <HiPhone className="text-[#f3c26b] text-lg shrink-0" />
+                    <span>+880 1800-SUNSTAR (786782)</span>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <a
+                    href="https://maps.google.com/?q=Dhaka,Bangladesh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-extrabold text-xs px-6 py-3 rounded-xl shadow-lg transition"
+                  >
+                    <span>Get Directions</span>
+                    <HiArrowRight />
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Column: Dark-Themed Interactive Map */}
+              <div className="lg:col-span-7">
+                <div className="w-full h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#282c35] bg-[#0f1013] shadow-inner">
+                  <iframe
+                    title="Sunstar Showroom Location"
+                    src="https://www.google.com/maps?q=Dhaka,Bangladesh&output=embed"
+                    className="w-full h-full border-0 filter invert-[90%] hue-rotate-180 contrast-95"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
 
-        {/* Comprehensive E-Commerce Footer */}
-        <footer id="contact-section" className="bg-[#090a0c] border-t border-[#282c35] text-slate-400 scroll-mt-24">
-          {/* Top Footer Columns */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            {/* Col 1: Brand & Bio */}
-            <div className="space-y-4">
-              <Link to="/" className="inline-block">
+        {/* 3-Column Footer Matching Reference */}
+        <footer id="contact-section" className="bg-[#0d0e11] border-t border-[#282c35] text-slate-400 scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+            {/* Column 1: Brand, Bio, Contact & Follow Us */}
+            <div className="md:col-span-5 space-y-5">
+              <Link to="/" className="flex items-center gap-3 group w-fit">
                 <img src={sunstarLogo} alt="Sunstar Logo" className="h-11 w-auto object-contain" />
+                <div>
+                  <div className="flex items-center gap-1">
+                    <span className="text-xl font-black tracking-wider text-white">SUNSTAR</span>
+                    <span className="text-[10px] text-[#f3c26b] font-bold">®</span>
+                  </div>
+                  <p className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#f3c26b] -mt-1">
+                    Japan Technology
+                  </p>
+                </div>
               </Link>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Sunstar delivers high-performance Japanese-standard rechargeable flashlights, heavy-duty long-distance searchlights, wearable headlamps, and certified lithium power accessories.
+
+              <p className="text-xs text-slate-400 leading-relaxed max-w-md">
+                Sunstar® is a comprehensive brand producing Japanese-standard rechargeable lighting series. High-grade daily products engineered for households, schools, factories, outdoor adventures, and emergency use — specially designed to satisfy and be recommended by customers.
               </p>
-              <div className="flex items-center gap-2 pt-2">
-                <a
-                  href="#facebook"
-                  onClick={(e) => e.preventDefault()}
-                  className="w-8 h-8 rounded-xl bg-[#16181d] hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center text-xs transition border border-[#282c35]"
-                >
-                  <FaFacebookF />
-                </a>
-                <a
-                  href="#youtube"
-                  onClick={(e) => e.preventDefault()}
-                  className="w-8 h-8 rounded-xl bg-[#16181d] hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center text-xs transition border border-[#282c35]"
-                >
-                  <FaYoutube />
-                </a>
-                <a
-                  href="#whatsapp"
-                  onClick={(e) => e.preventDefault()}
-                  className="w-8 h-8 rounded-xl bg-[#16181d] hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center text-xs transition border border-[#282c35]"
-                >
-                  <FaWhatsapp />
-                </a>
+
+              <div className="space-y-2.5 text-xs text-slate-300 pt-1">
+                <div className="flex items-center gap-2.5">
+                  <HiLocationMarker className="text-[#f3c26b] text-base shrink-0" />
+                  <span>Dhaka, Bangladesh</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <HiPhone className="text-[#f3c26b] text-base shrink-0" />
+                  <span>Phone: (+880) 1800-SUNSTAR (786782)</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <HiMail className="text-[#f3c26b] text-base shrink-0" />
+                  <span>support@sunstar.com.bd</span>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <h4 className="text-white font-extrabold text-sm mb-3">Follow Us</h4>
+                <div className="flex items-center gap-3">
+                  <a
+                    href="#facebook"
+                    onClick={(e) => e.preventDefault()}
+                    className="w-9 h-9 rounded-full bg-[#3b5998] hover:opacity-90 text-white flex items-center justify-center text-sm transition shadow"
+                    title="Facebook"
+                  >
+                    <FaFacebookF />
+                  </a>
+                  <a
+                    href="#youtube"
+                    onClick={(e) => e.preventDefault()}
+                    className="w-9 h-9 rounded-full bg-[#e62117] hover:opacity-90 text-white flex items-center justify-center text-sm transition shadow"
+                    title="YouTube"
+                  >
+                    <FaYoutube />
+                  </a>
+                  <a
+                    href="#whatsapp"
+                    onClick={(e) => e.preventDefault()}
+                    className="w-9 h-9 rounded-full bg-[#25d366] hover:opacity-90 text-white flex items-center justify-center text-base transition shadow"
+                    title="WhatsApp"
+                  >
+                    <FaWhatsapp />
+                  </a>
+                </div>
               </div>
             </div>
 
-            {/* Col 2: Product Categories */}
-            <div className="space-y-3">
-              <h4 className="text-white font-extrabold text-sm uppercase tracking-wider">
-                Product Categories
+            {/* Column 2: OUR PRODUCT */}
+            <div className="md:col-span-3 space-y-4">
+              <h4 className="text-white font-extrabold text-xs uppercase tracking-widest">
+                OUR PRODUCT
               </h4>
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-2.5 text-xs text-slate-300">
                 {categories.map((cat) => (
                   <li key={cat.id}>
                     <button
+                      type="button"
                       onClick={() => {
                         setSelectedCategory(cat.id);
-                        window.scrollTo({ top: 300, behavior: "smooth" });
+                        setPage(1);
+                        scrollToSection("catalog-section");
                       }}
-                      className="hover:text-[#f3c26b] transition flex items-center gap-1.5"
+                      className="hover:text-[#f3c26b] transition cursor-pointer text-left"
                     >
-                      <span>›</span> {cat.name}
+                      {cat.name}
                     </button>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Col 3: Customer Care & Warranty */}
-            <div className="space-y-3">
-              <h4 className="text-white font-extrabold text-sm uppercase tracking-wider">
-                Customer & Warranty
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <a href="#warranty" onClick={(e) => e.preventDefault()} className="hover:text-[#f3c26b] transition">
-                    Official Warranty Registration
-                  </a>
-                </li>
-                <li>
-                  <a href="#shipping" onClick={(e) => e.preventDefault()} className="hover:text-[#f3c26b] transition">
-                    Nationwide Shipping Information
-                  </a>
-                </li>
-                <li>
-                  <a href="#returns" onClick={(e) => e.preventDefault()} className="hover:text-[#f3c26b] transition">
-                    Replacement & Return Policy
-                  </a>
-                </li>
-                <li>
-                  <a href="#guide" onClick={(e) => e.preventDefault()} className="hover:text-[#f3c26b] transition">
-                    Battery Care & Safety Manual
-                  </a>
-                </li>
-              </ul>
-            </div>
+            {/* Column 3: ABOUT SUNSTAR & WHAT'S NEW? */}
+            <div className="md:col-span-4 space-y-6">
+              <div className="space-y-4">
+                <h4 className="text-white font-extrabold text-xs uppercase tracking-widest">
+                  ABOUT SUNSTAR
+                </h4>
+                <ul className="space-y-2.5 text-xs text-slate-300">
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("category-showcase")}
+                      className="hover:text-[#f3c26b] transition cursor-pointer"
+                    >
+                      About Us
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("contact-section")}
+                      className="hover:text-[#f3c26b] transition cursor-pointer"
+                    >
+                      Contact Us
+                    </button>
+                  </li>
+                  <li>
+                    <Link to="/videos" className="hover:text-[#f3c26b] transition">
+                      Product Videos
+                    </Link>
+                  </li>
+                </ul>
+              </div>
 
-            {/* Col 4: Contact & Support */}
-            <div className="space-y-3">
-              <h4 className="text-white font-extrabold text-sm uppercase tracking-wider">
-                Direct Contact
-              </h4>
-              <div className="space-y-2.5 text-xs text-slate-400">
-                <div className="flex items-center gap-2.5">
-                  <HiPhone className="text-[#f3c26b] text-base shrink-0" />
-                  <span>+880 1800-SUNSTAR (786782)</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <HiMail className="text-[#f3c26b] text-base shrink-0" />
-                  <span>support@sunstar.com.bd</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <HiLocationMarker className="text-[#f3c26b] text-base shrink-0 mt-0.5" />
-                  <span>Dhaka, Bangladesh — Japanese Quality Electronics Distribution</span>
-                </div>
-                <div className="pt-2">
-                  <div className="inline-flex items-center gap-1.5 bg-[#16181d] border border-[#282c35] px-3 py-1.5 rounded-xl text-[11px] text-[#f3c26b] font-bold">
-                    <FaShieldAlt /> 100% Verified Authentic Store
-                  </div>
-                </div>
+              <div className="border-t border-[#282c35] pt-6 space-y-4">
+                <h4 className="text-white font-extrabold text-xs uppercase tracking-widest">
+                  WHAT&apos;S NEW?
+                </h4>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!newsletterEmail.trim()) return;
+                    showToast("Thank you for subscribing to Sunstar updates!", "success");
+                    setNewsletterEmail("");
+                  }}
+                  className="flex items-stretch gap-2"
+                >
+                  <input
+                    type="email"
+                    required
+                    placeholder="Your email address"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    className="flex-1 bg-transparent border border-[#282c35] focus:border-[#f3c26b] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-white hover:bg-[#f3c26b] text-slate-950 font-extrabold text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-md transition shrink-0 cursor-pointer"
+                  >
+                    SIGN UP
+                  </button>
+                </form>
               </div>
             </div>
           </div>
 
-          {/* Bottom Bar */}
-          <div className="border-t border-[#282c35] bg-[#0c0d10] py-5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-              <p>© {new Date().getFullYear()} Sunstar Electronics. Engineered with Japanese Standard Technology. All rights reserved.</p>
-              <div className="flex items-center gap-4 text-slate-400">
-                <span className="hover:text-[#f3c26b] cursor-pointer">Privacy Policy</span>
-                <span>•</span>
-                <span className="hover:text-[#f3c26b] cursor-pointer">Terms of Service</span>
-                <span>•</span>
-                <span className="hover:text-[#f3c26b] cursor-pointer">Official Product Catalog</span>
-              </div>
+          {/* Bottom Copyright Bar */}
+          <div className="border-t border-[#282c35] bg-[#090a0c] py-5">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-400">
+              <p>
+                <span className="text-white font-semibold">Sunstar® Japan Technology</span> © {new Date().getFullYear()} All Rights Reserved.
+              </p>
             </div>
           </div>
         </footer>
+
+        {/* Floating Scroll to Top Button */}
+        {showScrollTop && (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Scroll to top"
+            className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white hover:bg-[#f3c26b] text-slate-950 shadow-2xl border border-slate-200 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+          >
+            <HiChevronUp className="text-xl" />
+          </button>
+        )}
       </div>
     );
   };
