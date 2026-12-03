@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   HiEye,
@@ -44,6 +44,17 @@ const Shop = () => {
   const [isHeroPaused, setIsHeroPaused] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace("#", "");
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, [location.hash]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 300);
@@ -971,7 +982,7 @@ const Shop = () => {
           </section>
           {/* Product Videos & Demos Section */}
           {videos.length > 0 && (
-            <div className="mb-16">
+            <div id="videos-section" className="mb-16 scroll-mt-28">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                   <span className="text-xs font-bold text-[#f3c26b] uppercase tracking-widest bg-[#f3c26b]/15 px-3 py-1 rounded-full">

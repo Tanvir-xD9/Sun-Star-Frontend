@@ -29,7 +29,7 @@ const Video = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between mb-6">
             <Link
-              to="/"
+              to="/#videos-section"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-[#f3c26b] transition"
             >
               <HiArrowLeft /> Back to Storefront
