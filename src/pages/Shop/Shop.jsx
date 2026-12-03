@@ -532,56 +532,67 @@ const Shop = () => {
             </div>
           </div>
 
-          {/* Trust Factors Strip - Why Choose Sunstar */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
-            <div className="bg-[#16181d] border border-[#282c35] rounded-2xl p-5 flex items-start gap-4 hover:border-[#f3c26b]/40 transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#f3c26b]/15 text-[#f3c26b] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
-                <HiTruck />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-white text-sm">Fast Nationwide Delivery</h4>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                  Carefully boxed & delivered within 24-48 hours across Bangladesh.
-                </p>
-              </div>
+          {/* We Provide High Quality Goods - Centered 4-Column Trust Section */}
+          <section className="mb-16 py-6">
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+              <p className="text-xs font-bold text-[#f3c26b] uppercase tracking-widest">
+                Why Choose Sunstar®
+              </p>
+              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                We Provide High Quality Goods
+              </h3>
+              <div className="w-10 h-0.5 bg-[#f3c26b] mx-auto rounded-full" />
+              <p className="text-xs sm:text-sm text-slate-400 pt-1">
+                Reliable Japanese-standard lighting built to deliver lasting performance and complete peace of mind.
+              </p>
             </div>
 
-            <div className="bg-[#16181d] border border-[#282c35] rounded-2xl p-5 flex items-start gap-4 hover:border-[#f3c26b]/40 transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#f3c26b]/15 text-[#f3c26b] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
-                <HiShieldCheck />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-white text-sm">Japan Standard Quality</h4>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                  Aviation-grade aluminum body & genuine high-capacity lithium battery cells.
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {/* Fast Delivery */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-14 h-14 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <HiTruck className="text-4xl" />
+                </div>
+                <h4 className="font-bold text-white text-lg mb-2">Fast Delivery</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Quick, careful nationwide dispatch within 24–48 hours so your Sunstar gear arrives safely right at your doorstep.
                 </p>
               </div>
-            </div>
 
-            <div className="bg-[#16181d] border border-[#282c35] rounded-2xl p-5 flex items-start gap-4 hover:border-[#f3c26b]/40 transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#f3c26b]/15 text-[#f3c26b] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
-                <HiWrenchScrewdriver />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-white text-sm">Free Lifetime Service</h4>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                  Dedicated customer assistance, battery diagnostics & parts support.
+              {/* Best Quality */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-14 h-14 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <HiShieldCheck className="text-4xl" />
+                </div>
+                <h4 className="font-bold text-white text-lg mb-2">Best Quality</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Crafted with aviation-grade aluminum bodies and genuine high-capacity lithium cells tested for extreme durability.
                 </p>
               </div>
-            </div>
 
-            <div className="bg-[#16181d] border border-[#282c35] rounded-2xl p-5 flex items-start gap-4 hover:border-[#f3c26b]/40 transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#f3c26b]/15 text-[#f3c26b] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
-                <HiClock />
+              {/* Free Service */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-14 h-14 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <HiWrenchScrewdriver className="text-4xl" />
+                </div>
+                <h4 className="font-bold text-white text-lg mb-2">Free Service</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Our dedicated support team handles diagnostics, maintenance guidance, and customer inquiries within 24 hours.
+                </p>
               </div>
-              <div>
-                <h4 className="font-extrabold text-white text-sm">Extended Warranty</h4>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                  Full official replacement & service guarantee directly from Sunstar.
+
+              {/* Extended Warranty */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-14 h-14 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <HiClock className="text-4xl" />
+                </div>
+                <h4 className="font-bold text-white text-lg mb-2">Extended Warranty</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Enjoy official manufacturer-backed warranty coverage and hassle-free replacement protection on every model.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* Active Filter Indicator */}
           {selectedCategory && (
@@ -761,148 +772,206 @@ const Shop = () => {
             </div>
           )}
 
-          {/* User Application & Versatile Use Cases */}
-          <div className="mb-16">
-            <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-              <span className="text-xs font-bold text-[#f3c26b] uppercase tracking-widest bg-[#f3c26b]/15 px-3 py-1 rounded-full">
-                Versatile Performance
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-white">
-                Engineered for Real-World Applications
+          {/* User Application Section */}
+          <section className="mb-16 py-6">
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                User Application
               </h3>
+              <div className="w-10 h-0.5 bg-[#f3c26b] mx-auto rounded-full" />
               <p className="text-xs sm:text-sm text-slate-400">
-                Discover why professionals, outdoor adventurers, and emergency responders trust Sunstar lighting systems
+                Sunstar® high-lumen rechargeable lights are built for patrolling, fishing, climbing, hunting &amp; everyday outdoor missions.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-[#16181d] border border-[#282c35] rounded-2xl p-6 space-y-3 hover:border-[#f3c26b]/40 transition">
-                <div className="text-3xl">🏕️</div>
-                <h4 className="font-extrabold text-white text-base">Outdoor & Night Trekking</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Long-range zoomable spot beams up to 1000m for mountaineering, night fishing, camping, and forest expeditions.
-                </p>
-                <div className="pt-2 text-[11px] font-bold text-[#f3c26b]">
-                  • High-Lumen Focal Zoom
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {/* Patrolling */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-16 h-16 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 64 64" fill="currentColor" className="w-14 h-14">
+                    <path d="M26 10c0-3.3 2.7-6 6-6s6 2.7 6 6v2h-12v-2zm-3 4h18l2 4H21l2-4zm9 6c5 0 9 3.6 9 8.2 0 4.5-4 8.3-9 8.3s-9-3.8-9-8.3c0-4.6 4-8.2 9-8.2zm-16 32c0-7.5 6.8-13 16-13s16 5.5 16 13v4H16v-4zm28-23l7-6 3 3-6 7v11h-4V29z" />
+                  </svg>
                 </div>
+                <h4 className="font-bold text-white text-lg mb-2">Patrolling</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Powerful long-range beams cut through pitch-black nights, giving security teams clear visibility and reliable endurance on every shift.
+                </p>
               </div>
 
-              <div className="bg-[#16181d] border border-[#282c35] rounded-2xl p-6 space-y-3 hover:border-[#f3c26b]/40 transition">
-                <div className="text-3xl">🚨</div>
-                <h4 className="font-extrabold text-white text-base">Emergency & Load-Shedding</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Heavy-capacity rechargeable cells provide up to 24 hours of reliable, continuous floodlight during power outages.
-                </p>
-                <div className="pt-2 text-[11px] font-bold text-[#f3c26b]">
-                  • Reverse USB Phone Charging
+              {/* Fishing */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-16 h-16 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 64 64" fill="currentColor" className="w-14 h-14">
+                    <path d="M44 12a4 4 0 110 8 4 4 0 010-8zm-3 10h6c2.2 0 4 1.8 4 4v14h-4V30l-4 6v16h-4V35l-6-8-12-9 1.5-2L36 25l5-3zm-23 7c4.5 0 8.5 2.4 10.5 6-2 3.6-6 6-10.5 6-3.2 0-6-1.2-8-3.2L6 40l2-5-2-5 4 2.2c2-2 4.8-3.2 8-3.2zm-2 4.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
+                  </svg>
                 </div>
+                <h4 className="font-bold text-white text-lg mb-2">Fishing</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Bright, water-resistant illumination helps you spot movement and rig gear effortlessly during late-night river or lake trips.
+                </p>
               </div>
 
-              <div className="bg-[#16181d] border border-[#282c35] rounded-2xl p-6 space-y-3 hover:border-[#f3c26b]/40 transition">
-                <div className="text-3xl">🛠️</div>
-                <h4 className="font-extrabold text-white text-base">Industrial & Tactical Repair</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Hands-free adjustable headlamps and magnetic-base worklights for automotive repair, electrical work, and construction.
-                </p>
-                <div className="pt-2 text-[11px] font-bold text-[#f3c26b]">
-                  • 90° Tilt & Hands-Free
+              {/* Climbing */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-16 h-16 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 64 64" fill="currentColor" className="w-14 h-14">
+                    <path d="M22 14a3.5 3.5 0 110 7 3.5 3.5 0 010-7zm18-4a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM10 50l10-16 8 6 10-14 16 24H10zm14-26l4 5 5-4 2 2-6 6-5-4-3 7-4-2 4-10h3zm17-4l5 8-3 2-3-5-4 6-3-2 5-9h3z" />
+                  </svg>
                 </div>
+                <h4 className="font-bold text-white text-lg mb-2">Climbing</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Built for rugged trails and steep ascents, delivering sharp focal clarity and hands-free confidence when exploring after sunset.
+                </p>
               </div>
 
-              <div className="bg-[#16181d] border border-[#282c35] rounded-2xl p-6 space-y-3 hover:border-[#f3c26b]/40 transition">
-                <div className="text-3xl">🌊</div>
-                <h4 className="font-extrabold text-white text-base">Marine & Heavy Security</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  All-weather IP65 sealed searchlights engineered for river trawlers, dockyards, agricultural farms, and security patrols.
-                </p>
-                <div className="pt-2 text-[11px] font-bold text-[#f3c26b]">
-                  • IP65 Rain & Dust Resistant
+              {/* Hunting */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-16 h-16 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 64 64" fill="currentColor" className="w-14 h-14">
+                    <path d="M32 8a22 22 0 100 44 22 22 0 000-44zm0 4a18 18 0 110 36 18 18 0 010-36zm-8 4l3 6-4 3 3 3c1.8-1.2 3.8-1.8 6-1.8s4.2.6 6 1.8l3-3-4-3 3-6 2 1-2 6 4 3-2 4c1.2 1.8 2 4 2 6.2 0 5.5-4.5 10-10 10s-10-4.5-10-10c0-2.2.8-4.4 2-6.2l-2-4 4-3-2-6 2-1zm8 15a3 3 0 100 6 3 3 0 000-6z" />
+                  </svg>
                 </div>
+                <h4 className="font-bold text-white text-lg mb-2">Hunting</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Focused high-candela reach lets you scan distant terrain accurately in low-light conditions without compromising battery life.
+                </p>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Core Engineered Technology Features */}
-          <div className="mb-16 bg-[#16181d] border border-[#282c35] rounded-3xl p-6 sm:p-10 shadow-xl">
-            <div className="text-center max-w-xl mx-auto mb-8">
-              <h3 className="text-xl sm:text-2xl font-black text-white">
-                Sunstar Japanese Technology Highlights
+          {/* More Features Section */}
+          <section className="mb-16 py-6">
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                More Features
               </h3>
-              <p className="text-xs text-slate-400 mt-1">
-                Precision manufacturing designed to survive extreme environments
+              <div className="w-10 h-0.5 bg-[#f3c26b] mx-auto rounded-full" />
+              <p className="text-xs sm:text-sm text-slate-400">
+                Precision-engineered components built for maximum brightness, distance, and all-weather reliability.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#0f1013] border border-[#282c35] p-5 rounded-2xl space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#f3c26b]/15 text-[#f3c26b] flex items-center justify-center text-xl font-black">
-                  1
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {/* Cree Led */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-16 h-16 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-14 h-14">
+                    <path d="M24 44h16M26 50h12M28 54h8" />
+                    <path d="M24 44c0-5-6-9-6-18a14 14 0 1128 0c0 9-6 13-6 18" />
+                    <text x="32" y="30" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9" fontWeight="800">LED</text>
+                    <path d="M32 6v4M14 14l3 3M50 14l-3 3M8 28h4M52 28h4" />
+                  </svg>
                 </div>
-                <h4 className="font-bold text-white text-sm">Optical Laser Lens Array</h4>
+                <h4 className="font-bold text-white text-lg mb-2">Cree Led</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Precision-molded glass lenses project crisp, high-candela beams without ring distortion or focal fading.
+                  High-efficiency LED chips deliver intense, crisp illumination with superior lumen output and low heat generation.
                 </p>
               </div>
 
-              <div className="bg-[#0f1013] border border-[#282c35] p-5 rounded-2xl space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#f3c26b]/15 text-[#f3c26b] flex items-center justify-center text-xl font-black">
-                  2
+              {/* Long Range */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-16 h-16 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="w-14 h-14">
+                    <circle cx="32" cy="32" r="4" fill="currentColor" />
+                    <path d="M23 23a13 13 0 000 18M41 23a13 13 0 010 18" />
+                    <path d="M16 16a23 23 0 000 32M48 16a23 23 0 010 32" />
+                  </svg>
                 </div>
-                <h4 className="font-bold text-white text-sm">Lithium-Ion Smart Battery</h4>
+                <h4 className="font-bold text-white text-lg mb-2">Long Range</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Over-charge, over-discharge, and short-circuit protection ICs ensure 1,000+ full recharge cycles.
+                  Precision optical reflectors project a focused beam up to 1,000+ meters for clear visibility across wide open terrain.
                 </p>
               </div>
 
-              <div className="bg-[#0f1013] border border-[#282c35] p-5 rounded-2xl space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#f3c26b]/15 text-[#f3c26b] flex items-center justify-center text-xl font-black">
-                  3
+              {/* Durable Battery */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-16 h-16 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className="w-14 h-14">
+                    <path d="M18 46c-4-4-5-12-2-19l6-11c1.5-2.5 5-2 6 0.5l1 3.5-4 7 6 1c3-4 9-5 14-2 5 3 7 10 3 16-3 4-9 6-16 6H24c-2.5 0-4.5-0.8-6-2z" />
+                    <path d="M30 34c2-2 6-2 8 0" />
+                  </svg>
                 </div>
-                <h4 className="font-bold text-white text-sm">Type-C Fast Power Delivery</h4>
+                <h4 className="font-bold text-white text-lg mb-2">Durable Battery</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Universal USB Type-C input for fast power top-ups with powerbank, car adapter, or smartphone charger.
+                  High-capacity 18650 lithium-ion cells with smart protection ICs ensure long runtime and 1,000+ recharge cycles.
+                </p>
+              </div>
+
+              {/* Resistance */}
+              <div className="flex flex-col items-center text-center px-4 py-6 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-16 h-16 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className="w-14 h-14">
+                    <path d="M32 8l18 7v15c0 12-7.5 21.5-18 26-10.5-4.5-18-14-18-26V15l18-7z" />
+                    <path d="M32 20c-4.5 6-7 10-7 13.5a7 7 0 0014 0C39 30 36.5 26 32 20z" />
+                  </svg>
+                </div>
+                <h4 className="font-bold text-white text-lg mb-2">Resistance</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Sealed aircraft-grade aluminum housing resists corrosion, heavy rain, dust, and accidental drops in harsh environments.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* User Guide & Battery Maintenance FAQ */}
-          <div className="mb-16">
-            <div className="text-center max-w-xl mx-auto mb-8">
-              <span className="text-xs font-bold text-[#f3c26b] uppercase tracking-widest bg-[#f3c26b]/15 px-3 py-1 rounded-full">
-                User Guide & Tips
-              </span>
-              <h3 className="text-xl sm:text-2xl font-black text-white mt-2">
+          {/* User Guide & Battery Maintenance */}
+          <section className="mb-16 py-6">
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+              <p className="text-xs font-bold text-[#f3c26b] uppercase tracking-widest">
+                User Guide &amp; Tips
+              </p>
+              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 Getting the Best from Your Device
               </h3>
+              <div className="w-10 h-0.5 bg-[#f3c26b] mx-auto rounded-full" />
+              <p className="text-xs sm:text-sm text-slate-400 pt-1">
+                Follow these simple steps to maximize battery lifespan, brightness, and long-term durability.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#16181d] border border-[#282c35] p-5 rounded-2xl">
-                <span className="text-xs font-bold text-[#f3c26b] uppercase">Step 01</span>
-                <h4 className="font-extrabold text-white text-sm mt-1">Initial Battery Priming</h4>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                  Charge your device fully for 4-6 hours before the first expedition. Check that all 4 LED indicators remain steadily lit.
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Step 01 */}
+              <div className="flex flex-col items-center text-center px-6 py-7 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-14 h-14 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <HiLightningBolt className="text-4xl" />
+                </div>
+                <span className="text-[11px] font-bold text-[#f3c26b] uppercase tracking-widest mb-1">
+                  Step 01
+                </span>
+                <h4 className="font-bold text-white text-lg mb-2">Initial Battery Priming</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Charge your device fully for 4–6 hours before the first expedition. Check that all 4 LED indicators remain steadily lit.
                 </p>
               </div>
 
-              <div className="bg-[#16181d] border border-[#282c35] p-5 rounded-2xl">
-                <span className="text-xs font-bold text-[#f3c26b] uppercase">Step 02</span>
-                <h4 className="font-extrabold text-white text-sm mt-1">Multi-Mode Switching</h4>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+              {/* Step 02 */}
+              <div className="flex flex-col items-center text-center px-6 py-7 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-14 h-14 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <HiSparkles className="text-4xl" />
+                </div>
+                <span className="text-[11px] font-bold text-[#f3c26b] uppercase tracking-widest mb-1">
+                  Step 02
+                </span>
+                <h4 className="font-bold text-white text-lg mb-2">Multi-Mode Switching</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
                   Press the silicone switch to cycle between Ultra-Bright, Power-Saver, and Strobe modes. Long-press for SOS emergency beacon.
                 </p>
               </div>
 
-              <div className="bg-[#16181d] border border-[#282c35] p-5 rounded-2xl">
-                <span className="text-xs font-bold text-[#f3c26b] uppercase">Step 03</span>
-                <h4 className="font-extrabold text-white text-sm mt-1">Long-Term Storage</h4>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+              {/* Step 03 */}
+              <div className="flex flex-col items-center text-center px-6 py-7 rounded-2xl bg-[#16181d]/60 border border-[#282c35] hover:border-[#f3c26b]/40 transition group">
+                <div className="w-14 h-14 mb-4 flex items-center justify-center text-[#f3c26b] group-hover:scale-110 transition-transform duration-300">
+                  <HiCheckCircle className="text-4xl" />
+                </div>
+                <span className="text-[11px] font-bold text-[#f3c26b] uppercase tracking-widest mb-1">
+                  Step 03
+                </span>
+                <h4 className="font-bold text-white text-lg mb-2">Long-Term Storage</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">
                   If storing during off-season, recharge the device once every 3 months to preserve lithium cell health and prevent deep discharge.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
           {/* Product Videos & Demos Section */}
           {videos.length > 0 && (
             <div className="mb-16">
