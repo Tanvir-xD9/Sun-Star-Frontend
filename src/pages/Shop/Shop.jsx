@@ -87,6 +87,7 @@ const Shop = () => {
       page,
       search,
       categoryId: selectedCategory || undefined,
+      isFeatured: !search && !selectedCategory ? true : undefined,
       limit: 12,
     });
   }, [page, search, selectedCategory, fetchProducts]);
@@ -203,23 +204,16 @@ const Shop = () => {
                 HOME
               </button>
 
-              {/* Dynamic Sunford Categories */}
+              {/* Dynamic Sunstar Categories */}
               {categories?.map((cat) => (
-                <button
+                <Link
                   key={cat.id}
-                  onClick={() => {
-                    setSelectedCategory(cat.id);
-                    setPage(1);
-                  }}
-                  className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 flex items-center gap-1 ${
-                    selectedCategory === cat.id
-                      ? "text-slate-950 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] font-black shadow-md shadow-[#f3c26b]/20"
-                      : "text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d]"
-                  }`}
+                  to={`/category/${cat.slug}`}
+                  className="px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 flex items-center gap-1 text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d]"
                 >
                   <span>{cat.name}</span>
                   <HiChevronDown className="text-[10px] opacity-60" />
-                </button>
+                </Link>
               ))}
 
               <Link
@@ -406,131 +400,134 @@ const Shop = () => {
         {/* Main Body */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full">
 
-          {/* ================= 2. CIRCULAR CATEGORY SHOWCASE STRIP ================= */}
-          <div id="category-showcase" className="mb-14 scroll-mt-28 relative bg-gradient-to-b from-[#16181d] to-[#0f1013] border border-[#282c35] rounded-3xl p-6 sm:p-8 shadow-2xl">
-            {/* Header info */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b border-[#282c35]">
-              <div>
-                <div className="inline-flex items-center gap-2 text-[11px] font-bold text-[#f3c26b] uppercase tracking-widest bg-[#f3c26b]/10 px-3 py-1 rounded-full border border-[#f3c26b]/20 mb-1.5">
-                  <HiSparkles /> JAPAN STANDARD COLLECTIONS
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                  Featured Product Categories
-                </h2>
-                <p className="text-xs text-slate-400 mt-1">
-                  Explore heavy-duty rechargeable gear, long-range searchlights, and high-lumen flashlights
-                </p>
-              </div>
-
-              {selectedCategory && (
-                <button
-                  onClick={() => {
-                    setSelectedCategory("");
-                    setPage(1);
-                  }}
-                  className="self-start sm:self-center text-xs font-bold text-slate-950 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] px-4 py-2 rounded-xl shadow-md transition"
-                >
-                  Show All Products ✕
-                </button>
-              )}
+          {/* ================= 2. FEATURED CATEGORY ICON TILES ================= */}
+          <section id="category-showcase" className="mb-14 scroll-mt-28">
+            <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Featured Categories
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400">
+                Get Your Desired Product from Featured Category!
+              </p>
             </div>
 
-            {/* Circular Category Items Row */}
-            <div className="flex items-start gap-5 sm:gap-8 overflow-x-auto pb-4 pt-2 scrollbar-none justify-start md:justify-center">
-              {/* "ALL" Item */}
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("");
-                  setPage(1);
-                }}
-                className="flex flex-col items-center text-center group shrink-0 focus:outline-none transition"
-              >
-                <div
-                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center p-4 transition-all duration-300 relative ${
-                    selectedCategory === ""
-                      ? "bg-white ring-4 ring-[#f3c26b] shadow-xl shadow-[#f3c26b]/30 scale-105"
-                      : "bg-[#1f2229] border-2 border-[#282c35] hover:border-[#f3c26b]/60 hover:bg-[#282c35] shadow-lg"
-                  }`}
-                >
-                  <img
-                    src="/SunStarLogo.png"
-                    alt="All Products"
-                    className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow transition-transform duration-300 group-hover:scale-110"
-                  />
-                  {selectedCategory === "" && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#f3c26b] text-slate-950 text-[10px] font-black flex items-center justify-center shadow">
-                      ✓
-                    </span>
-                  )}
-                </div>
-                <h4
-                  className={`mt-3.5 text-xs sm:text-sm font-extrabold tracking-tight transition ${
-                    selectedCategory === ""
-                      ? "text-[#f3c26b]"
-                      : "text-slate-200 group-hover:text-[#f3c26b]"
-                  }`}
-                >
-                  All Products
-                </h4>
-                <span className="text-[11px] font-semibold text-slate-400 bg-[#0f1013] border border-[#282c35] px-2.5 py-0.5 rounded-full mt-1">
-                  {total || products.length} products
-                </span>
-              </button>
-
-              {/* Dynamic Categories */}
-              {categories.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
-                const count = cat._count?.products ?? 0;
-                const representativeImage =
-                  cat.products?.[0]?.thumbnail || "/SunStarLogo.png";
-
+            {(() => {
+              const renderCategoryIcon = (slug) => {
+                const s = (slug || "").toLowerCase();
+                if (s === "all") {
+                  return (
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+                      <rect x="8" y="8" width="13" height="13" rx="3" />
+                      <rect x="27" y="8" width="13" height="13" rx="3" />
+                      <rect x="8" y="27" width="13" height="13" rx="3" />
+                      <rect x="27" y="27" width="13" height="13" rx="3" />
+                    </svg>
+                  );
+                }
+                if (s.includes("zoom")) {
+                  return (
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+                      <path d="M12 30l12-12 6 6-12 12H12v-6z" />
+                      <path d="M24 18l5-5 6 6-5 5" />
+                      <path d="M33 10l4-4M38 15l4-1M29 10l-1-4" />
+                    </svg>
+                  );
+                }
+                if (s.includes("multi")) {
+                  return (
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+                      <rect x="16" y="8" width="16" height="32" rx="4" />
+                      <line x1="21" y1="16" x2="27" y2="16" />
+                      <rect x="20" y="22" width="8" height="10" rx="1.5" />
+                      <path d="M10 24h2M36 24h2M12 18l2 1M34 18l2-1" />
+                    </svg>
+                  );
+                }
+                if (s.includes("search")) {
+                  return (
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+                      <path d="M10 22h18l8-6v20l-8-6H10a3 3 0 01-3-3v-2a3 3 0 013-3z" />
+                      <path d="M14 22v-5a2 2 0 012-2h9a2 2 0 012 2v5" />
+                      <path d="M40 18l3-2M41 26h4M40 34l3 2" />
+                    </svg>
+                  );
+                }
+                if (s.includes("head")) {
+                  return (
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+                      <path d="M12 24c0-7 5.5-12 12-12s12 5 0 12 12" />
+                      <rect x="19" y="21" width="10" height="8" rx="2" />
+                      <path d="M10 25h9M29 25h9" />
+                      <path d="M24 33v4M18 32l-2 3M30 32l2 3" />
+                    </svg>
+                  );
+                }
+                if (s.includes("battery")) {
+                  return (
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+                      <rect x="14" y="12" width="20" height="28" rx="3" />
+                      <path d="M20 8h8v4h-8z" />
+                      <path d="M25 20l-4 6h6l-4 6" />
+                    </svg>
+                  );
+                }
+                // Default: Flashlight (Torch Light)
                 return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory(isSelected ? "" : cat.id);
-                      setPage(1);
-                    }}
-                    className="flex flex-col items-center text-center group shrink-0 focus:outline-none transition"
-                  >
-                    <div
-                      className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center p-3.5 transition-all duration-300 relative ${
-                        isSelected
-                          ? "bg-white ring-4 ring-[#f3c26b] shadow-xl shadow-[#f3c26b]/30 scale-105"
-                          : "bg-white/95 dark:bg-[#1a1c23] border-2 border-[#282c35] hover:border-[#f3c26b]/60 hover:shadow-lg hover:shadow-[#f3c26b]/15"
-                      }`}
-                    >
-                      <img
-                        src={getImageUrl(representativeImage)}
-                        alt={cat.name}
-                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-sm"
-                      />
-                      {isSelected && (
-                        <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#f3c26b] text-slate-950 text-[10px] font-black flex items-center justify-center shadow">
-                          ✓
-                        </span>
-                      )}
-                    </div>
-                    <h4
-                      className={`mt-3.5 text-xs sm:text-sm font-extrabold tracking-tight transition max-w-[7.5rem] truncate ${
-                        isSelected
-                          ? "text-[#f3c26b]"
-                          : "text-slate-200 group-hover:text-[#f3c26b]"
-                      }`}
-                      title={cat.name}
-                    >
-                      {cat.name}
-                    </h4>
-                    <span className="text-[11px] font-semibold text-slate-400 bg-[#0f1013] border border-[#282c35] px-2.5 py-0.5 rounded-full mt-1">
-                      {count} {count === 1 ? "product" : "products"}
-                    </span>
-                  </button>
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+                    <path d="M14 32l12-12 4 4-12 12a2.8 2.8 0 01-4-4z" />
+                    <path d="M24 18l4-4 8 8-4 4" />
+                    <path d="M35 11l3-3M39 17h4M32 8V4" />
+                  </svg>
                 );
-              })}
-            </div>
-          </div>
+              };
+
+              return (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                  {/* All Products Tile */}
+                  <Link
+                    to="/category/all"
+                    className="flex flex-col items-center justify-center text-center p-5 rounded-2xl border transition-all duration-300 group bg-[#16181d] border-[#282c35] hover:border-[#f3c26b]/60 hover:bg-[#1f2229]"
+                  >
+                    <div className="mb-3 transition-transform duration-300 group-hover:scale-110 text-slate-200 group-hover:text-[#f3c26b]">
+                      {renderCategoryIcon("all")}
+                    </div>
+                    <h4 className="text-xs font-bold leading-snug text-slate-200 group-hover:text-white">
+                      All Products
+                    </h4>
+                    <span className="text-[11px] text-slate-500 mt-1">
+                      View catalog
+                    </span>
+                  </Link>
+
+                  {/* Dynamic Category Tiles */}
+                  {categories.map((cat) => {
+                    const count = cat._count?.products ?? 0;
+
+                    return (
+                      <Link
+                        key={cat.id}
+                        to={`/category/${cat.slug}`}
+                        className="flex flex-col items-center justify-center text-center p-5 rounded-2xl border transition-all duration-300 group bg-[#16181d] border-[#282c35] hover:border-[#f3c26b]/60 hover:bg-[#1f2229]"
+                      >
+                        <div className="mb-3 transition-transform duration-300 group-hover:scale-110 text-slate-200 group-hover:text-[#f3c26b]">
+                          {renderCategoryIcon(cat.slug || cat.name)}
+                        </div>
+                        <h4
+                          className="text-xs font-bold leading-snug line-clamp-2 text-slate-200 group-hover:text-white"
+                          title={cat.name}
+                        >
+                          {cat.name}
+                        </h4>
+                        <span className="text-[11px] text-slate-500 mt-1">
+                          {count} {count === 1 ? "item" : "items"}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              );
+            })()}
+          </section>
 
           {/* We Provide High Quality Goods - Centered 4-Column Trust Section */}
           <section className="mb-16 py-6">
@@ -1144,17 +1141,12 @@ const Shop = () => {
               <ul className="space-y-2.5 text-xs text-slate-300">
                 {categories.map((cat) => (
                   <li key={cat.id}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedCategory(cat.id);
-                        setPage(1);
-                        scrollToSection("catalog-section");
-                      }}
-                      className="hover:text-[#f3c26b] transition cursor-pointer text-left"
+                    <Link
+                      to={`/category/${cat.slug}`}
+                      className="hover:text-[#f3c26b] transition text-left"
                     >
                       {cat.name}
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>

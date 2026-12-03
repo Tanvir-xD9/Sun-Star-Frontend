@@ -10,6 +10,7 @@ import AdminProducts from "../pages/Products/AdminProducts";
 import CreateProduct from "../pages/Products/CreateProduct";
 import Shop from "../pages/Shop/Shop";
 import ProductDetail from "../pages/Shop/ProductDetail";
+import CategoryProducts from "../pages/Shop/CategoryProducts";
 import Video from "../pages/Landing/Videos/Video";
 
 export const publicRoutes = [
@@ -20,6 +21,10 @@ export const publicRoutes = [
   {
     path: "/shop",
     element: Shop,
+  },
+  {
+    path: "/category/:slug",
+    element: CategoryProducts,
   },
   {
     path: "/product/:slug",
