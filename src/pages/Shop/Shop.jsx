@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -44,7 +44,19 @@ const Shop = () => {
   const [isHeroPaused, setIsHeroPaused] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const moreRef = useRef(null);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (moreRef.current && !moreRef.current.contains(event.target)) {
+        setIsMoreOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     if (location.hash) {
@@ -199,7 +211,7 @@ const Shop = () => {
 
           {/* Tier 2: Category Navigation Menu Strip */}
           <div className="bg-[#0f1013]/90 border-t border-[#282c35] backdrop-blur-md">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center lg:justify-start gap-1 sm:gap-2 overflow-x-auto py-2.5 scrollbar-none text-xs uppercase font-bold tracking-wider">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center lg:justify-start gap-1 sm:gap-2 py-2.5 text-xs uppercase font-bold tracking-wider">
               {/* HOME Item */}
               <button
                 onClick={() => {
@@ -215,8 +227,8 @@ const Shop = () => {
                 HOME
               </button>
 
-              {/* Dynamic Sunstar Categories */}
-              {categories?.map((cat) => (
+              {/* Dynamic Sunstar Categories (first 4) */}
+              {categories?.slice(0, 4).map((cat) => (
                 <Link
                   key={cat.id}
                   to={`/category/${cat.slug}`}
@@ -226,6 +238,39 @@ const Shop = () => {
                   <HiChevronDown className="text-[10px] opacity-60" />
                 </Link>
               ))}
+
+              {/* More Dropdown (all categories) */}
+              {categories?.length > 4 && (
+                <div className="relative" ref={moreRef}>
+                  <button
+                    type="button"
+                    onClick={() => setIsMoreOpen((prev) => !prev)}
+                    className="px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 flex items-center gap-1 text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d] cursor-pointer"
+                  >
+                    <span>MORE</span>
+                    <HiChevronDown
+                      className={`text-[10px] opacity-60 transition-transform duration-200 ${
+                        isMoreOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {isMoreOpen && (
+                    <div className="absolute left-0 top-full mt-2 w-60 rounded-xl bg-[#16181d] border border-[#282c35] shadow-2xl py-2 z-50 max-h-80 overflow-y-auto">
+                      {categories.map((cat) => (
+                        <Link
+                          key={cat.id}
+                          to={`/category/${cat.slug}`}
+                          onClick={() => setIsMoreOpen(false)}
+                          className="block px-4 py-2 text-xs text-slate-300 hover:text-[#f3c26b] hover:bg-[#1f222a] transition"
+                        >
+                          {cat.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
 
               <Link
                 to="/videos"

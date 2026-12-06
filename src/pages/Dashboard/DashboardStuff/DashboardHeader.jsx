@@ -19,7 +19,7 @@ const DashboardHeader = () => {
       <div className="flex items-center gap-3">
         <button
           className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium shadow-sm transition flex items-center gap-2 text-sm"
-          onClick={() => navigate("/dashboard/products/create")}
+          onClick={() => navigate("/dashboard/products")}
         >
           <span>+</span> Add Product
         </button>
