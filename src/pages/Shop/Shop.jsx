@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -81,6 +81,10 @@ const Shop = () => {
 
   const featuredSlides = products.filter((p) => p.isFeatured);
   const heroSlides = (featuredSlides.length > 0 ? featuredSlides : products).slice(0, 5);
+  const spotlightProducts = useMemo(
+    () => [...(products || [])].sort(() => 0.5 - Math.random()).slice(0, 3),
+    [products],
+  );
 
   useEffect(() => {
     if (heroSlides.length <= 1 || isHeroPaused) return;
@@ -839,59 +843,70 @@ const Shop = () => {
           </div>
 
           {/* New Arrivals & Spotlight Showcase */}
-          {products.length > 0 && (
-            <div className="mb-16 bg-gradient-to-r from-[#16181d] via-[#1a1c23] to-[#16181d] border border-[#282c35] rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-[#f3c26b]/10 rounded-full blur-[90px] pointer-events-none"></div>
+          {spotlightProducts.length > 0 && (
+            <div className="mb-16 space-y-8">
+              {spotlightProducts.map((prod, idx) => (
+                <div
+                  key={prod.id}
+                  className="bg-gradient-to-r from-[#16181d] via-[#1a1c23] to-[#16181d] border border-[#282c35] rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden"
+                >
+                  <div className="absolute top-0 right-0 w-96 h-96 bg-[#f3c26b]/10 rounded-full blur-[90px] pointer-events-none"></div>
 
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-5 space-y-4">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#f3c26b] bg-[#f3c26b]/15 px-3 py-1 rounded-full uppercase tracking-wider">
-                    <HiSparkles /> New Season Arrival
-                  </div>
-                  <h3 className="text-2xl sm:text-4xl font-black text-white leading-tight">
-                    {products[0].title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                    {products[0].description ||
-                      "Equipped with the latest Japanese optical zoom reflector, multi-cell lithium rechargeable battery, and all-weather tactical casing."}
-                  </p>
-                  <div className="flex items-baseline gap-3 pt-2">
-                    <span className="text-3xl font-black text-white">
-                      ৳{products[0].discountPrice || products[0].price}
-                    </span>
-                    {products[0].discountPrice && (
-                      <span className="text-base text-slate-500 line-through">
-                        ৳{products[0].price}
-                      </span>
-                    )}
-                  </div>
-                  <div className="pt-2 flex flex-wrap gap-3">
-                    <Link
-                      to={`/product/${products[0].slug}`}
-                      className="bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-extrabold text-xs px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2"
+                  <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div
+                      className={`lg:col-span-5 space-y-4 ${
+                        idx % 2 === 1 ? "lg:order-last" : ""
+                      }`}
                     >
-                      View Details <HiArrowRight />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection("contact-section")}
-                      className="border border-[#282c35] hover:border-[#f3c26b] bg-[#0f1013] text-white text-xs font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer"
-                    >
-                      <HiPhone className="text-[#f3c26b]" /> Dealer Inquiry
-                    </button>
+                      <div className="inline-flex items-center gap-2 text-xs font-bold text-[#f3c26b] bg-[#f3c26b]/15 px-3 py-1 rounded-full uppercase tracking-wider">
+                        <HiSparkles /> New Season Arrival
+                      </div>
+                      <h3 className="text-2xl sm:text-4xl font-black text-white leading-tight">
+                        {prod.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        {prod.description ||
+                          "Equipped with the latest Japanese optical zoom reflector, multi-cell lithium rechargeable battery, and all-weather tactical casing."}
+                      </p>
+                      <div className="flex items-baseline gap-3 pt-2">
+                        <span className="text-3xl font-black text-white">
+                          ৳{prod.discountPrice || prod.price}
+                        </span>
+                        {prod.discountPrice && (
+                          <span className="text-base text-slate-500 line-through">
+                            ৳{prod.price}
+                          </span>
+                        )}
+                      </div>
+                      <div className="pt-2 flex flex-wrap gap-3">
+                        <Link
+                          to={`/product/${prod.slug}`}
+                          className="bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-extrabold text-xs px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2"
+                        >
+                          View Details <HiArrowRight />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => scrollToSection("contact-section")}
+                          className="border border-[#282c35] hover:border-[#f3c26b] bg-[#0f1013] text-white text-xs font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer"
+                        >
+                          <HiPhone className="text-[#f3c26b]" /> Dealer Inquiry
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-7 flex justify-center">
+                      <div className="relative aspect-video max-w-lg w-full bg-[#0f1013] rounded-2xl border border-[#282c35] overflow-hidden flex items-center justify-center p-6 shadow-2xl group">
+                        <img
+                          src={getImageUrl(prod.thumbnail)}
+                          alt={prod.title}
+                          className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
-
-                <div className="lg:col-span-7 flex justify-center">
-                  <div className="relative aspect-video max-w-lg w-full bg-[#0f1013] rounded-2xl border border-[#282c35] overflow-hidden flex items-center justify-center p-6 shadow-2xl group">
-                    <img
-                      src={getImageUrl(products[0].thumbnail)}
-                      alt={products[0].title}
-                      className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
-                    />
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           )}
 
