@@ -45,13 +45,18 @@ const Shop = () => {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const moreRef = useRef(null);
+  const searchRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (moreRef.current && !moreRef.current.contains(event.target)) {
         setIsMoreOpen(false);
+      }
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
+        setIsSearchOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -147,14 +152,16 @@ const Shop = () => {
           </Link>
 
             {/* Elongated Obsidian & Gold Search Bar */}
-            <div className="flex-1 max-w-2xl w-full relative">
+            <div className="flex-1 max-w-2xl w-full relative" ref={searchRef}>
               <input
                 type="text"
                 placeholder="Search for products..."
                 value={search}
+                onFocus={() => setIsSearchOpen(true)}
                 onChange={(e) => {
                   setSearch(e.target.value);
                   setPage(1);
+                  setIsSearchOpen(true);
                 }}
                 className="w-full bg-[#16181d] text-white placeholder-slate-400 rounded-full border border-[#282c35] pl-5 pr-12 py-2.5 text-sm outline-none focus:border-[#f3c26b] focus:ring-2 focus:ring-[#f3c26b]/20 shadow-inner transition"
               />
@@ -164,6 +171,47 @@ const Shop = () => {
               >
                 <HiSearch className="text-base" />
               </button>
+
+              {isSearchOpen && search.trim() !== "" && (
+                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[92vw] max-w-5xl rounded-2xl bg-[#0f1013] border border-[#282c35] shadow-2xl z-50 max-h-[70vh] overflow-y-auto">
+                  {(() => {
+                    const query = search.trim().toLowerCase();
+                    const matched = (products || [])
+                      .filter((p) => p.title?.toLowerCase().includes(query))
+                      .sort((a, b) => a.title.localeCompare(b.title));
+
+                    if (matched.length === 0) {
+                      return (
+                        <div className="px-6 py-6 text-sm text-slate-400 text-center">
+                          No matching products found.
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                        {matched.map((prod) => (
+                          <Link
+                            key={prod.id}
+                            to={`/product/${prod.slug}`}
+                            onClick={() => setIsSearchOpen(false)}
+                            className="flex items-start gap-4 p-4 border-b border-r border-[#282c35]/70 hover:bg-[#16181d] transition group"
+                          >
+                            <img
+                              src={getImageUrl(prod.thumbnail || prod.images?.[0])}
+                              alt={prod.title}
+                              className="w-16 h-16 rounded-lg object-contain bg-white/5 border border-[#282c35] shrink-0"
+                            />
+                            <span className="text-sm font-medium text-slate-200 group-hover:text-[#f3c26b] line-clamp-3 leading-snug">
+                              {prod.title}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
             </div>
 
             {/* Social Icons & Action Icons */}
@@ -227,20 +275,49 @@ const Shop = () => {
                 HOME
               </button>
 
-              {/* Dynamic Sunstar Categories (first 4) */}
-              {categories?.slice(0, 4).map((cat) => (
-                <Link
-                  key={cat.id}
-                  to={`/category/${cat.slug}`}
-                  className="px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 flex items-center gap-1 text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d]"
-                >
-                  <span>{cat.name}</span>
-                  <HiChevronDown className="text-[10px] opacity-60" />
-                </Link>
-              ))}
+              {/* Dynamic Sunstar Categories (first 5) */}
+              {categories?.slice(0, 5).map((cat) => {
+                const catProducts = products?.filter(
+                  (p) => p.categoryId === cat.id || p.category?.id === cat.id,
+                );
+                return (
+                  <div key={cat.id} className="relative group">
+                    <Link
+                      to={`/category/${cat.slug}`}
+                      className="px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 flex items-center gap-1 text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d]"
+                    >
+                      <span>{cat.name}</span>
+                      <HiChevronDown className="text-[10px] opacity-60 group-hover:rotate-180 transition-transform duration-200" />
+                    </Link>
+
+                    <div className="hidden group-hover:block absolute left-0 top-full pt-2 w-60 z-50">
+                      <div className="rounded-xl bg-[#16181d] border border-[#282c35] shadow-2xl py-2 max-h-80 overflow-y-auto">
+                        {catProducts?.length > 0 ? (
+                          catProducts.map((prod) => (
+                            <Link
+                              key={prod.id}
+                              to={`/product/${prod.slug}`}
+                              className="block px-4 py-2 text-xs text-slate-300 hover:text-[#f3c26b] hover:bg-[#1f222a] transition truncate"
+                            >
+                              {prod.title}
+                            </Link>
+                          ))
+                        ) : (
+                          <Link
+                            to={`/category/${cat.slug}`}
+                            className="block px-4 py-2 text-xs text-slate-400 hover:text-[#f3c26b] hover:bg-[#1f222a] transition"
+                          >
+                            View all {cat.name}
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
 
               {/* More Dropdown (all categories) */}
-              {categories?.length > 4 && (
+              {categories?.length > 5 && (
                 <div className="relative" ref={moreRef}>
                   <button
                     type="button"
@@ -271,13 +348,6 @@ const Shop = () => {
                   )}
                 </div>
               )}
-
-              <Link
-                to="/videos"
-                className="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d] transition"
-              >
-                VIDEOS
-              </Link>
 
               <button
                 type="button"
