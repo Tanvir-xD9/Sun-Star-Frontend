@@ -129,16 +129,6 @@ const Login = () => {
                   <label className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                     Password
                   </label>
-                  <a
-                    href="#forgot"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      showToast("Default credentials: admin / admin123. Contact administrator for assistance.", "info");
-                    }}
-                    className="text-xs text-[#f3c26b] hover:text-[#fbe6ba] font-medium transition"
-                  >
-                    Forgot password?
-                  </a>
                 </div>
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
