@@ -18,7 +18,7 @@ const useLogin = () => {
         password,
       });
 
-      const token = res.data[import.meta.env.VITE_ACCESS_TOKEN_KEY];
+      const token = res.data[import.meta.env.VITE_ACCESS_TOKEN_KEY || "accessToken"];
 
       if (!token) {
         throw new Error("Token not found");

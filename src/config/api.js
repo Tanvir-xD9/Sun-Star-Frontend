@@ -1,6 +1,6 @@
 import axios from "axios";
 import { logoutUser } from "../utils/logoutUser";
-const ACCESS_TOKEN_KEY = import.meta.env.VITE_ACCESS_TOKEN_KEY;
+const ACCESS_TOKEN_KEY = import.meta.env.VITE_ACCESS_TOKEN_KEY || "accessToken";
 
 const api = axios.create({
   baseURL: "/path",
