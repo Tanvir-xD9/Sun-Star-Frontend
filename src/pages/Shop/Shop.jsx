@@ -19,6 +19,8 @@ import {
   HiPhone,
   HiMail,
   HiLocationMarker,
+  HiMenu,
+  HiX,
 } from "react-icons/hi";
 import { HiWrenchScrewdriver } from "react-icons/hi2";
 import { FaFacebookF, FaYoutube, FaWhatsapp, FaShieldAlt } from "react-icons/fa";
@@ -32,7 +34,15 @@ import { getImageUrl } from "../../utils/getImageUrl";
 import sunstarLogo from "../../assets/SunStarLogo.png";
 
 const Shop = () => {
-  const { products, loading, total, fetchProducts } = useProducts();
+  const { products, fetchProducts } = useProducts();
+  // Separate list for the tabbed catalog, so switching tabs leaves the hero slider alone.
+  const {
+    products: tabProducts,
+    loading: tabLoading,
+    fetchProducts: fetchTabProducts,
+  } = useProducts();
+  const [activeTab, setActiveTab] = useState("all");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { categories, getCategories } = useCategory();
   const { getVideos } = useVideos();
 
@@ -124,6 +134,16 @@ const Shop = () => {
     });
   }, [page, search, selectedCategory, fetchProducts]);
 
+  useEffect(() => {
+    fetchTabProducts({
+      page: 1,
+      limit: 12,
+      categoryId: activeTab === "all" ? undefined : activeTab,
+    });
+  }, [activeTab, fetchTabProducts]);
+
+  const activeTabCategory = categories?.find((c) => c.id === activeTab);
+
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -134,7 +154,7 @@ const Shop = () => {
       {/* Sunford-Style 2-Tier Glassy & Gold Header */}
       <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-sky-500/20 shadow-lg shadow-black/40 text-white">
         {/* Tier 1: Brand Logo + Elongated Search + Socials & Cart */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-3.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 md:gap-4">
           {/* Brand Logo with Japan Technology */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
             <img
@@ -156,7 +176,7 @@ const Shop = () => {
           </Link>
 
             {/* Elongated Obsidian & Gold Search Bar */}
-            <div className="flex-1 max-w-2xl w-full relative" ref={searchRef}>
+            <div className="order-last md:order-none basis-full md:basis-auto flex-1 max-w-2xl w-full relative" ref={searchRef}>
               <input
                 type="text"
                 placeholder="Search for products..."
@@ -258,11 +278,63 @@ const Shop = () => {
                 <HiPhone className="text-sm shrink-0" />
                 <span className="hidden sm:inline">Inquire</span>
               </button>
+
+              {/* Menu button: phones and tablets */}
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen((prev) => !prev)}
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMenuOpen}
+                className="lg:hidden w-9 h-9 rounded-xl border border-[#282c35] bg-[#16181d] text-slate-200 hover:text-[#f3c26b] hover:border-[#f3c26b]/60 flex items-center justify-center transition cursor-pointer"
+              >
+                {isMenuOpen ? <HiX className="text-xl" /> : <HiMenu className="text-xl" />}
+              </button>
             </div>
           </div>
 
-          {/* Tier 2: Category Navigation Menu Strip */}
-          <div className="bg-[#0f1013]/90 border-t border-[#282c35] backdrop-blur-md">
+          {/* Mobile / tablet menu panel */}
+          {isMenuOpen && (
+            <nav className="lg:hidden border-t border-[#282c35] bg-[#0f1013] max-h-[70vh] overflow-y-auto">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col text-sm font-bold uppercase tracking-wider">
+                <Link
+                  to="/"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    setSelectedCategory("");
+                    setPage(1);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="py-3 border-b border-[#282c35]/60 text-[#f3c26b]"
+                >
+                  Home
+                </Link>
+                {categories?.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    to={`/category/${cat.slug}`}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="py-3 border-b border-[#282c35]/60 text-slate-300 hover:text-[#f3c26b] transition flex items-center justify-between"
+                  >
+                    <span>{cat.name}</span>
+                    <HiChevronRight className="text-base opacity-60" />
+                  </Link>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    scrollToSection("contact-section");
+                  }}
+                  className="py-3 text-left text-slate-300 hover:text-[#f3c26b] uppercase cursor-pointer"
+                >
+                  Contact
+                </button>
+              </div>
+            </nav>
+          )}
+
+          {/* Tier 2: Category Navigation Menu Strip (desktop) */}
+          <div className="hidden lg:block bg-[#0f1013]/90 border-t border-[#282c35] backdrop-blur-md">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center lg:justify-start gap-1 sm:gap-2 py-2.5 text-xs uppercase font-bold tracking-wider">
               {/* HOME Item */}
               <button
@@ -744,42 +816,71 @@ const Shop = () => {
 
           {/* Product Grid */}
           <div id="catalog-section" className="mb-16 scroll-mt-28">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                  Featured Product Catalog
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Direct factory prices with genuine manufacturer verification
-                </p>
+            <div className="text-center max-w-2xl mx-auto mb-6 space-y-2">
+              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Our Products
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400">
+                Light and so much more
+              </p>
+            </div>
+
+            {/* Category Tabs: one row, swipe sideways on small screens */}
+            <div className="mb-8 border-b border-[#282c35]">
+              <div
+                role="tablist"
+                aria-label="Product categories"
+                className="flex gap-6 sm:gap-8 overflow-x-auto whitespace-nowrap justify-start lg:justify-center px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {[{ id: "all", name: "All" }, ...(categories || [])].map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`relative shrink-0 pb-3 text-sm sm:text-base uppercase tracking-wide transition-colors cursor-pointer ${
+                        isActive
+                          ? "text-[#f3c26b] font-bold"
+                          : "text-slate-400 hover:text-white"
+                      }`}
+                    >
+                      {tab.name}
+                      <span
+                        className={`absolute left-0 right-0 -bottom-px h-0.5 rounded-full transition-all duration-300 ${
+                          isActive ? "bg-[#f3c26b]" : "bg-transparent"
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {loading ? (
+            {tabLoading ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 py-12">
                 {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
                   <div key={i} className="animate-pulse bg-[#16181d] rounded-xl h-72 border border-[#282c35]"></div>
                 ))}
               </div>
-            ) : products.length === 0 ? (
+            ) : tabProducts.length === 0 ? (
               <div className="text-center py-20 bg-[#16181d] rounded-2xl border border-[#282c35]">
                 <h3 className="text-lg font-bold text-slate-200">No products available in this category</h3>
                 <p className="text-sm text-slate-400 mt-1">
                   Add more items in the Merchant Dashboard or view all categories.
                 </p>
                 <button
-                  onClick={() => {
-                    setSelectedCategory("");
-                    setPage(1);
-                  }}
-                  className="mt-4 inline-block bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] text-slate-950 text-xs font-bold px-4 py-2.5 rounded-lg shadow-md"
+                  onClick={() => setActiveTab("all")}
+                  className="mt-4 inline-block bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] text-slate-950 text-xs font-bold px-4 py-2.5 rounded-lg shadow-md cursor-pointer"
                 >
                   View All Products
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-                {products.map((p) => (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+                {tabProducts.map((p) => (
                   <div
                     key={p.id}
                     className="bg-[#16181d] rounded-2xl border border-[#282c35] hover:border-[#f3c26b]/50 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#f3c26b]/5 transition-all duration-300 flex flex-col group cursor-pointer"
@@ -838,6 +939,18 @@ const Shop = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {!tabLoading && tabProducts.length > 0 && (
+              <div className="mt-8 text-center">
+                <Link
+                  to={`/category/${activeTabCategory?.slug || "all"}`}
+                  className="inline-flex items-center gap-2 border border-[#282c35] hover:border-[#f3c26b] bg-[#16181d] text-white hover:text-[#f3c26b] text-xs sm:text-sm font-bold px-6 py-3 rounded-xl transition"
+                >
+                  View all {activeTabCategory ? activeTabCategory.name : "products"}
+                  <HiArrowRight />
+                </Link>
               </div>
             )}
           </div>
