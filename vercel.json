@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/path/:path*",
-      "destination": "https://sunstar-back.onrender.com/:path*"
+      "destination": "https://sunstar-back-sdo6.onrender.com/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://sunstar-back.onrender.com/uploads/:path*"
+      "destination": "https://sunstar-back-sdo6.onrender.com/uploads/:path*"
     },
     {
       "source": "/(.*)",
