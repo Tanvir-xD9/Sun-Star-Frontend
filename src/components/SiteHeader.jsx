@@ -264,8 +264,8 @@ const SiteHeader = () => {
             );
             const isActive = pathname === `/category/${cat.slug}`;
             return (
-              // The 5th category only fits on wide screens; it is always under MORE too.
-              <div key={cat.id} className={`relative group ${index === 4 ? "hidden xl:block" : ""}`}>
+              // The 5th category only fits on extra-wide screens; it is always under MORE too.
+              <div key={cat.id} className={`relative group ${index === 4 ? "hidden 2xl:block" : ""}`}>
                 <Link
                   to={`/category/${cat.slug}`}
                   className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 flex items-center gap-1 hover:text-[#f3c26b] hover:bg-[#16181d] ${
