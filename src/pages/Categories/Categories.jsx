@@ -27,18 +27,20 @@ const Categories = () => {
   const TABLE_HEAD = [
     "SL",
     "Name",
+    "Parent",
     "Description",
     "Status",
-    "News",
+    "Products",
     "Created At",
     "Action",
   ];
 
   const COLUMN_MAPPING = {
     Name: "name",
+    Parent: "parentLabel",
     Description: "description",
     Status: "status",
-    News: "newsCount",
+    Products: "productCount",
     "Created At": "createdAt",
   };
 
@@ -79,7 +81,8 @@ const Categories = () => {
       const formatted = data.map((item) => ({
         ...item,
         status: item.isActive ? "Active" : "Inactive",
-        newsCount: item._count.news,
+        parentLabel: item.parentName || "—",
+        productCount: item._count?.products ?? 0,
         createdAt: formatDate(item.createdAt),
       }));
 

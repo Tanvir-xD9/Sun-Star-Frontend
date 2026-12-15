@@ -2,13 +2,23 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import CustomModal from "../../components/CustomModal";
 import useCategory from "../../hooks/useCategory";
+import { subtreeIds } from "../../utils/categoryTree";
 const CreateCategory = ({ open, setOpen, selectedCategory, onSuccess }) => {
-  const { createCategory, updateCategory } = useCategory();
+  const { categories, getCategories, createCategory, updateCategory } = useCategory();
+
+  useEffect(() => {
+    if (open) getCategories({ limit: 500 });
+  }, [open, getCategories]);
+
+  // A category can't go under itself or one of its own sub-categories.
+  const blocked = selectedCategory ? subtreeIds(categories, selectedCategory.id) : [];
+  const parentOptions = categories.filter((c) => !blocked.includes(c.id));
 
   const [formData, setFormData] = useState({
     name: "",
     slug: "",
     description: "",
+    parentId: "",
     isActive: true,
   });
 
@@ -18,6 +28,7 @@ const CreateCategory = ({ open, setOpen, selectedCategory, onSuccess }) => {
         name: selectedCategory.name || "",
         slug: selectedCategory.slug || "",
         description: selectedCategory.description || "",
+        parentId: selectedCategory.parentId ?? "",
         isActive: selectedCategory.isActive,
       });
     } else {
@@ -25,6 +36,7 @@ const CreateCategory = ({ open, setOpen, selectedCategory, onSuccess }) => {
         name: "",
         slug: "",
         description: "",
+        parentId: "",
         isActive: true,
       });
     }
@@ -106,6 +118,34 @@ const CreateCategory = ({ open, setOpen, selectedCategory, onSuccess }) => {
               })
             }
           />
+        </div>
+
+        {/* Parent */}
+        <div>
+          <label className="block mb-2 text-sm font-semibold">
+            Parent Category
+          </label>
+
+          <select
+            className="w-full rounded-xl border px-4 py-3"
+            value={formData.parentId}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                parentId: e.target.value ? Number(e.target.value) : "",
+              })
+            }
+          >
+            <option value="">None (top-level menu item)</option>
+            {parentOptions.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.parentName ? `${c.parentName} › ${c.name}` : c.name}
+              </option>
+            ))}
+          </select>
+          <p className="mt-1 text-xs text-gray-500">
+            Pick a parent to show this category inside its menu dropdown, e.g. Battery under Accessories.
+          </p>
         </div>
 
         {/* Description */}

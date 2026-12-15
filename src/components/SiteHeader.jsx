@@ -13,6 +13,33 @@ import useProducts from "../hooks/useProducts";
 import useCategory from "../hooks/useCategory";
 import { getImageUrl } from "../utils/getImageUrl";
 import sunstarLogo from "../assets/SunStarLogo.png";
+import { childrenOf, pathTo, topLevel } from "../utils/categoryTree";
+
+// A dropdown list of sub-categories; ones with their own sub-categories fly out to the right.
+// shortcut: a 4th menu level would open together with the 3rd, fine while the catalog is 3 levels deep.
+const SubMenu = ({ categories, items }) => (
+  <div className="w-60 rounded-xl bg-[#16181d] border border-[#282c35] shadow-2xl shadow-black/50 py-2">
+    {items.map((sub) => {
+      const subs = childrenOf(categories, sub.id);
+      return (
+        <div key={sub.id} className="relative group/sub">
+          <Link
+            to={`/category/${sub.slug}`}
+            className="flex items-center justify-between gap-2 px-4 py-2.5 text-xs text-slate-300 hover:text-[#f3c26b] hover:bg-[#1f222a] hover:pl-5 transition-all duration-200"
+          >
+            <span>{sub.name}</span>
+            {subs.length > 0 && <HiChevronRight className="text-sm opacity-60" />}
+          </Link>
+          {subs.length > 0 && (
+            <div className="absolute left-full top-0 pl-1 opacity-0 invisible -translate-x-2 group-hover/sub:opacity-100 group-hover/sub:visible group-hover/sub:translate-x-0 transition-all duration-200 ease-out">
+              <SubMenu categories={categories} items={subs} />
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+);
 
 // The store's top bar and category menu, shared by every public page.
 const SiteHeader = () => {
@@ -51,6 +78,14 @@ const SiteHeader = () => {
   }, []);
 
   const isHome = pathname === "/" || pathname === "/shop";
+  const roots = topLevel(categories);
+  // The open category and its parents, so the right top-level item lights up.
+  const currentSlug = pathname.startsWith("/category/") ? pathname.slice(10) : null;
+  const activeIds = pathTo(categories, categories?.find((c) => c.slug === currentSlug)).map((c) => c.id);
+
+  // Every category, sub-categories indented under their parent.
+  const nested = (items, depth = 0) =>
+    items.flatMap((cat) => [{ cat, depth }, ...nested(childrenOf(categories, cat.id), depth + 1)]);
 
   // On the home page scroll to the footer; elsewhere go home and jump there.
   const goToContact = () => {
@@ -212,16 +247,17 @@ const SiteHeader = () => {
             >
               Home
             </Link>
-            {categories?.map((cat) => (
+            {nested(roots).map(({ cat, depth }) => (
               <Link
                 key={cat.id}
                 to={`/category/${cat.slug}`}
                 onClick={() => setIsMenuOpen(false)}
+                style={{ paddingLeft: depth * 16 }}
                 className={`py-3 border-b border-[#282c35]/60 hover:text-[#f3c26b] transition flex items-center justify-between ${
-                  pathname === `/category/${cat.slug}` ? "text-[#f3c26b]" : "text-slate-300"
-                }`}
+                  depth > 0 ? "text-xs normal-case font-semibold" : ""
+                } ${pathname === `/category/${cat.slug}` ? "text-[#f3c26b]" : depth > 0 ? "text-slate-400" : "text-slate-300"}`}
               >
-                <span>{cat.name}</span>
+                <span>{depth > 0 ? `– ${cat.name}` : cat.name}</span>
                 <HiChevronRight className="text-base opacity-60" />
               </Link>
             ))}
@@ -258,11 +294,9 @@ const SiteHeader = () => {
             HOME
           </Link>
 
-          {categories?.slice(0, 5).map((cat, index) => {
-            const catProducts = products?.filter(
-              (p) => p.categoryId === cat.id || p.category?.id === cat.id,
-            );
-            const isActive = pathname === `/category/${cat.slug}`;
+          {roots.slice(0, 5).map((cat, index) => {
+            const subs = childrenOf(categories, cat.id);
+            const isActive = activeIds.includes(cat.id);
             return (
               // The 5th category only fits on extra-wide screens; it is always under MORE too.
               <div key={cat.id} className={`relative group ${index === 4 ? "hidden 2xl:block" : ""}`}>
@@ -273,36 +307,21 @@ const SiteHeader = () => {
                   }`}
                 >
                   <span>{cat.name}</span>
-                  <HiChevronDown className="text-[10px] opacity-60 group-hover:rotate-180 transition-transform duration-200" />
+                  {subs.length > 0 && (
+                    <HiChevronDown className="text-[10px] opacity-60 group-hover:rotate-180 transition-transform duration-200" />
+                  )}
                 </Link>
 
-                <div className="hidden group-hover:block absolute left-0 top-full pt-2 w-60 z-50">
-                  <div className="rounded-xl bg-[#16181d] border border-[#282c35] shadow-2xl py-2 max-h-80 overflow-y-auto">
-                    {catProducts?.length > 0 ? (
-                      catProducts.map((prod) => (
-                        <Link
-                          key={prod.id}
-                          to={`/product/${prod.slug}`}
-                          className="block px-4 py-2 text-xs text-slate-300 hover:text-[#f3c26b] hover:bg-[#1f222a] transition truncate"
-                        >
-                          {prod.title}
-                        </Link>
-                      ))
-                    ) : (
-                      <Link
-                        to={`/category/${cat.slug}`}
-                        className="block px-4 py-2 text-xs text-slate-400 hover:text-[#f3c26b] hover:bg-[#1f222a] transition"
-                      >
-                        View all {cat.name}
-                      </Link>
-                    )}
+                {subs.length > 0 && (
+                  <div className="absolute left-0 top-full pt-2 z-50 normal-case tracking-normal font-semibold opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 ease-out">
+                    <SubMenu categories={categories} items={subs} />
                   </div>
-                </div>
+                )}
               </div>
             );
           })}
 
-          {categories?.length > 4 && (
+          {roots.length > 4 && (
             <div className="relative" ref={moreRef}>
               <button
                 type="button"
@@ -319,12 +338,15 @@ const SiteHeader = () => {
 
               {isMoreOpen && (
                 <div className="absolute left-0 top-full mt-2 w-60 rounded-xl bg-[#16181d] border border-[#282c35] shadow-2xl py-2 z-50 max-h-80 overflow-y-auto">
-                  {categories.map((cat) => (
+                  {nested(roots).map(({ cat, depth }) => (
                     <Link
                       key={cat.id}
                       to={`/category/${cat.slug}`}
                       onClick={() => setIsMoreOpen(false)}
-                      className="block px-4 py-2 text-xs text-slate-300 hover:text-[#f3c26b] hover:bg-[#1f222a] transition"
+                      style={{ paddingLeft: 16 + depth * 14 }}
+                      className={`block pr-4 py-2 text-xs hover:text-[#f3c26b] hover:bg-[#1f222a] transition ${
+                        depth > 0 ? "normal-case text-slate-400" : "text-slate-300"
+                      }`}
                     >
                       {cat.name}
                     </Link>

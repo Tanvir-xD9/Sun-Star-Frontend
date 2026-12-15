@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { reveal } from "../../utils/motion";
+import { productCount, topLevel } from "../../utils/categoryTree";
 import {
   HiEye,
   HiStar,
@@ -131,7 +133,7 @@ const Shop = () => {
       <SiteHeader />
 
         {/* ================= 1. FULL-WIDTH DYNAMIC HERO SLIDER ================= */}
-        <section
+        <motion.section {...reveal}
           onMouseEnter={() => setIsHeroPaused(true)}
           onMouseLeave={() => setIsHeroPaused(false)}
           className="relative w-full min-h-[72vh] lg:min-h-[80vh] flex items-center overflow-hidden bg-gradient-to-br from-[#16181d] via-[#0f1013] to-[#0c0d10] border-b border-[#282c35] text-white"
@@ -291,13 +293,13 @@ const Shop = () => {
               </div>
             </>
           )}
-        </section>
+        </motion.section>
 
         {/* Main Body */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full">
 
           {/* ================= 2. FEATURED CATEGORY ICON TILES ================= */}
-          <section id="category-showcase" className="mb-14 scroll-mt-28">
+          <motion.section {...reveal} id="category-showcase" className="mb-14 scroll-mt-28">
             <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
               <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 Featured Categories
@@ -396,8 +398,8 @@ const Shop = () => {
                   </Link>
 
                   {/* Dynamic Category Tiles */}
-                  {categories.map((cat) => {
-                    const count = cat._count?.products ?? 0;
+                  {topLevel(categories).map((cat) => {
+                    const count = productCount(categories, cat.id);
 
                     return (
                       <Link
@@ -423,10 +425,10 @@ const Shop = () => {
                 </div>
               );
             })()}
-          </section>
+          </motion.section>
 
           {/* We Provide High Quality Goods - Centered 4-Column Trust Section */}
-          <section className="mb-16 py-6">
+          <motion.section {...reveal} className="mb-16 py-6">
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
               <p className="text-xs font-bold text-[#f3c26b] uppercase tracking-widest">
                 Why Choose Sunstar®
@@ -485,7 +487,7 @@ const Shop = () => {
                 </p>
               </div>
             </div>
-          </section>
+          </motion.section>
 
           {/* Active Filter Indicator */}
           {selectedCategory && (
@@ -526,7 +528,7 @@ const Shop = () => {
                 aria-label="Product categories"
                 className="flex gap-6 sm:gap-8 overflow-x-auto whitespace-nowrap justify-start lg:justify-center px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
-                {[{ id: "all", name: "All" }, ...(categories || [])].map((tab) => {
+                {[{ id: "all", name: "All" }, ...topLevel(categories)].map((tab) => {
                   const isActive = activeTab === tab.id;
                   return (
                     <button
@@ -718,7 +720,7 @@ const Shop = () => {
           )}
 
           {/* User Application Section */}
-          <section className="mb-16 py-6">
+          <motion.section {...reveal} className="mb-16 py-6">
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 User Application
@@ -782,10 +784,10 @@ const Shop = () => {
                 </p>
               </div>
             </div>
-          </section>
+          </motion.section>
 
           {/* More Features Section */}
-          <section className="mb-16 py-6">
+          <motion.section {...reveal} className="mb-16 py-6">
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 More Features
@@ -856,10 +858,10 @@ const Shop = () => {
                 </p>
               </div>
             </div>
-          </section>
+          </motion.section>
 
           {/* User Guide & Battery Maintenance */}
-          <section className="mb-16 py-6">
+          <motion.section {...reveal} className="mb-16 py-6">
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
               <p className="text-xs font-bold text-[#f3c26b] uppercase tracking-widest">
                 User Guide &amp; Tips
@@ -916,7 +918,7 @@ const Shop = () => {
                 </p>
               </div>
             </div>
-          </section>
+          </motion.section>
           {/* Product Videos & Demos Section */}
           {videos.length > 0 && (
             <div id="videos-section" className="mb-16 scroll-mt-28">
@@ -950,7 +952,7 @@ const Shop = () => {
             </div>
           )}
           {/* Visit Our Showroom / Store Location Map */}
-          <section className="mb-16 bg-[#16181d] border border-[#282c35] rounded-3xl p-6 sm:p-10 shadow-2xl">
+          <motion.section {...reveal} className="mb-16 bg-[#16181d] border border-[#282c35] rounded-3xl p-6 sm:p-10 shadow-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left Column: Showroom Details */}
               <div className="lg:col-span-5 space-y-4">
@@ -1010,7 +1012,7 @@ const Shop = () => {
                 </div>
               </div>
             </div>
-          </section>
+          </motion.section>
         </main>
 
         {/* 3-Column Footer Matching Reference */}
@@ -1087,7 +1089,7 @@ const Shop = () => {
                 OUR PRODUCT
               </h4>
               <ul className="space-y-2.5 text-xs text-slate-300">
-                {categories.map((cat) => (
+                {topLevel(categories).map((cat) => (
                   <li key={cat.id}>
                     <Link
                       to={`/category/${cat.slug}`}
