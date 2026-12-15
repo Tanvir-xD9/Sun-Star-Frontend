@@ -7,7 +7,6 @@ import PublishVideos from "../pages/PubishVideos/PublishVideos";
 import Settings from "../pages/Settings/Settings";
 import Users from "../pages/Users/Users";
 import AdminProducts from "../pages/Products/AdminProducts";
-import CreateProduct from "../pages/Products/CreateProduct";
 import Shop from "../pages/Shop/Shop";
 import ProductDetail from "../pages/Shop/ProductDetail";
 import CategoryProducts from "../pages/Shop/CategoryProducts";
@@ -45,7 +44,7 @@ const Empty = () => <div></div>;
 export const protectedRoutes = [
   { path: "/dashboard/ADMIN", element: () => <AdminDashboard /> },
   { path: "/dashboard/products", element: () => <AdminProducts /> },
-  { path: "/dashboard/products/create", element: () => <CreateProduct /> },
+  { path: "/dashboard/products/create", element: () => <AdminProducts /> },
   { path: "/dashboard/categories", element: () => <Categories /> },
   { path: "/dashboard/videos", element: () => <PublishVideos /> },
   { path: "/dashboard/users", element: () => <Users /> },

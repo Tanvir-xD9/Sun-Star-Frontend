@@ -8,6 +8,7 @@ import { getImageUrl } from "../../utils/getImageUrl";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import CreateProduct from "./CreateProduct";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const AdminProducts = () => {
   const { fetchProducts, deleteProduct } = useProducts();
@@ -16,7 +17,16 @@ const AdminProducts = () => {
   const [loading, setLoading] = useState(false);
   const { page, limit, search, setTotalData } = usePaginationStore();
 
-  const [openModal, setOpenModal] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isCreateRoute = location.pathname.endsWith("/create");
+  // /dashboard/products/create opens the list with the Add Product form already open.
+  const [openModal, setOpenModal] = useState(isCreateRoute);
+
+  const handleSetOpen = (value) => {
+    setOpenModal(value);
+    if (!value && isCreateRoute) navigate("/dashboard/products", { replace: true });
+  };
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   const HEADER_CONFIG = {
@@ -208,7 +218,7 @@ const AdminProducts = () => {
       {/* Popup Modal matching CreateCategory */}
       <CreateProduct
         open={openModal}
-        setOpen={setOpenModal}
+        setOpen={handleSetOpen}
         selectedProduct={selectedProduct}
         onSuccess={loadProducts}
       />

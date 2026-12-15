@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { HiArrowLeft, HiEye, HiSearch, HiSparkles } from "react-icons/hi";
+import { HiEye, HiSearch, HiSparkles } from "react-icons/hi";
 import api from "../../config/api";
 import useProducts from "../../hooks/useProducts";
 import { getImageUrl } from "../../utils/getImageUrl";
-import sunstarLogo from "../../assets/SunStarLogo.png";
+import SiteHeader from "../../components/SiteHeader";
 
 const CategoryProducts = () => {
   const { slug } = useParams();
@@ -59,25 +59,10 @@ const CategoryProducts = () => {
 
   return (
     <div className="min-h-screen bg-[#0c0d10] text-slate-100 flex flex-col">
+      <SiteHeader />
       {/* Header */}
       <header className="border-b border-[#282c35] bg-[#0f1013]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex items-center justify-between mb-6">
-            <Link
-              to="/#category-showcase"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-[#f3c26b] transition"
-            >
-              <HiArrowLeft /> Back to Storefront
-            </Link>
-
-            <Link to="/" className="flex items-center gap-2">
-              <img
-                src={sunstarLogo}
-                alt="Sunstar Logo"
-                className="h-8 w-auto object-contain"
-              />
-            </Link>
-          </div>
 
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div>

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { HiArrowLeft, HiSparkles } from "react-icons/hi";
+import { HiSparkles } from "react-icons/hi";
 import VideoCard from "./VideoCard";
 import useVideos from "../../../hooks/useVideos";
-import sunstarLogo from "../../../assets/SunStarLogo.png";
+import SiteHeader from "../../../components/SiteHeader";
 
 const Video = () => {
   const { getVideos } = useVideos();
@@ -24,25 +23,10 @@ const Video = () => {
 
   return (
     <div className="min-h-screen bg-[#0c0d10] text-slate-100">
+      <SiteHeader />
       {/* Header */}
       <section className="border-b border-[#282c35] bg-[#0f1013]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex items-center justify-between mb-6">
-            <Link
-              to="/#videos-section"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-[#f3c26b] transition"
-            >
-              <HiArrowLeft /> Back to Storefront
-            </Link>
-
-            <Link to="/" className="flex items-center gap-2">
-              <img
-                src={sunstarLogo}
-                alt="Sunstar Logo"
-                className="h-8 w-auto object-contain"
-              />
-            </Link>
-          </div>
 
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
             <div>

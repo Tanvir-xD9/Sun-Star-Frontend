@@ -1,14 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   HiEye,
-  HiSearch,
   HiStar,
   HiSparkles,
   HiShieldCheck,
   HiLightningBolt,
-  HiChevronDown,
   HiChevronLeft,
   HiChevronRight,
   HiChevronUp,
@@ -19,8 +17,6 @@ import {
   HiPhone,
   HiMail,
   HiLocationMarker,
-  HiMenu,
-  HiX,
 } from "react-icons/hi";
 import { HiWrenchScrewdriver } from "react-icons/hi2";
 import { FaFacebookF, FaYoutube, FaWhatsapp, FaShieldAlt } from "react-icons/fa";
@@ -32,6 +28,7 @@ import VideoCard from "../Landing/Videos/VideoCard";
 import showToast from "../../utils/toast";
 import { getImageUrl } from "../../utils/getImageUrl";
 import sunstarLogo from "../../assets/SunStarLogo.png";
+import SiteHeader from "../../components/SiteHeader";
 
 const Shop = () => {
   const { products, fetchProducts } = useProducts();
@@ -42,36 +39,17 @@ const Shop = () => {
     fetchProducts: fetchTabProducts,
   } = useProducts();
   const [activeTab, setActiveTab] = useState("all");
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { categories, getCategories } = useCategory();
   const { getVideos } = useVideos();
 
   const [videos, setVideos] = useState([]);
-  const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [page, setPage] = useState(1);
   const [activeSlide, setActiveSlide] = useState(0);
   const [isHeroPaused, setIsHeroPaused] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [isMoreOpen, setIsMoreOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const moreRef = useRef(null);
-  const searchRef = useRef(null);
   const location = useLocation();
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (moreRef.current && !moreRef.current.contains(event.target)) {
-        setIsMoreOpen(false);
-      }
-      if (searchRef.current && !searchRef.current.contains(event.target)) {
-        setIsSearchOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   useEffect(() => {
     if (location.hash) {
@@ -127,12 +105,11 @@ const Shop = () => {
   useEffect(() => {
     fetchProducts({
       page,
-      search,
       categoryId: selectedCategory || undefined,
-      isFeatured: !search && !selectedCategory ? true : undefined,
+      isFeatured: !selectedCategory ? true : undefined,
       limit: 12,
     });
-  }, [page, search, selectedCategory, fetchProducts]);
+  }, [page, selectedCategory, fetchProducts]);
 
   useEffect(() => {
     fetchTabProducts({
@@ -151,290 +128,7 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-[#0c0d10] text-slate-100 flex flex-col">
-      {/* Sunford-Style 2-Tier Glassy & Gold Header */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-sky-500/20 shadow-lg shadow-black/40 text-white">
-        {/* Tier 1: Brand Logo + Elongated Search + Socials & Cart */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-3.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 md:gap-4">
-          {/* Brand Logo with Japan Technology */}
-          <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <img
-              src={sunstarLogo}
-              alt="Sunstar Logo"
-              className="h-10 w-auto object-contain drop-shadow-md group-hover:scale-105 transition duration-300"
-            />
-            <div>
-              <div className="flex items-center gap-1">
-                <span className="text-2xl font-black tracking-wider text-sunstar-gold">
-                  SUNSTAR
-                </span>
-                <span className="text-[10px] text-sunstar-gold font-bold">®</span>
-              </div>
-              <p className="text-[10px] uppercase font-bold tracking-[0.2em] text-sunstar-gold -mt-1">
-                Japan Technology
-              </p>
-            </div>
-          </Link>
-
-            {/* Elongated Obsidian & Gold Search Bar */}
-            <div className="order-last md:order-none basis-full md:basis-auto flex-1 max-w-2xl w-full relative" ref={searchRef}>
-              <input
-                type="text"
-                placeholder="Search for products..."
-                value={search}
-                onFocus={() => setIsSearchOpen(true)}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setPage(1);
-                  setIsSearchOpen(true);
-                }}
-                className="w-full bg-[#16181d] text-white placeholder-slate-400 rounded-full border border-[#282c35] pl-5 pr-12 py-2.5 text-sm outline-none focus:border-[#f3c26b] focus:ring-2 focus:ring-[#f3c26b]/20 shadow-inner transition"
-              />
-              <button
-                type="button"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f3c26b]/15 hover:bg-[#f3c26b] text-[#f3c26b] hover:text-slate-950 flex items-center justify-center transition"
-              >
-                <HiSearch className="text-base" />
-              </button>
-
-              {isSearchOpen && search.trim() !== "" && (
-                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[92vw] max-w-5xl rounded-2xl bg-[#0f1013] border border-[#282c35] shadow-2xl z-50 max-h-[70vh] overflow-y-auto">
-                  {(() => {
-                    const query = search.trim().toLowerCase();
-                    const matched = (products || [])
-                      .filter((p) => p.title?.toLowerCase().includes(query))
-                      .sort((a, b) => a.title.localeCompare(b.title));
-
-                    if (matched.length === 0) {
-                      return (
-                        <div className="px-6 py-6 text-sm text-slate-400 text-center">
-                          No matching products found.
-                        </div>
-                      );
-                    }
-
-                    return (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                        {matched.map((prod) => (
-                          <Link
-                            key={prod.id}
-                            to={`/product/${prod.slug}`}
-                            onClick={() => setIsSearchOpen(false)}
-                            className="flex items-start gap-4 p-4 border-b border-r border-[#282c35]/70 hover:bg-[#16181d] transition group"
-                          >
-                            <img
-                              src={getImageUrl(prod.thumbnail || prod.images?.[0])}
-                              alt={prod.title}
-                              className="w-16 h-16 rounded-lg object-contain bg-white/5 border border-[#282c35] shrink-0"
-                            />
-                            <span className="text-sm font-medium text-slate-200 group-hover:text-[#f3c26b] line-clamp-3 leading-snug">
-                              {prod.title}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    );
-                  })()}
-                </div>
-              )}
-            </div>
-
-            {/* Social Icons & Action Icons */}
-            <div className="flex items-center gap-4 shrink-0">
-              {/* Social Media Links */}
-              <div className="hidden sm:flex items-center gap-2 pr-3 border-r border-[#282c35]">
-                <a
-                  href="#facebook"
-                  onClick={(e) => e.preventDefault()}
-                  className="w-7 h-7 rounded-full bg-[#16181d] hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center text-xs transition border border-[#282c35]"
-                  title="Facebook"
-                >
-                  <FaFacebookF />
-                </a>
-                <a
-                  href="#youtube"
-                  onClick={(e) => e.preventDefault()}
-                  className="w-7 h-7 rounded-full bg-[#16181d] hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center text-xs transition border border-[#282c35]"
-                  title="YouTube"
-                >
-                  <FaYoutube />
-                </a>
-                <a
-                  href="#whatsapp"
-                  onClick={(e) => e.preventDefault()}
-                  className="w-7 h-7 rounded-full bg-[#16181d] hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center text-xs transition border border-[#282c35]"
-                  title="WhatsApp"
-                >
-                  <FaWhatsapp />
-                </a>
-              </div>
-
-              {/* Direct Inquiry Button (Replaces Cart) */}
-              <button
-                type="button"
-                onClick={() => scrollToSection("contact-section")}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 text-xs font-extrabold shadow-md shadow-[#f3c26b]/15 transition cursor-pointer"
-                title="Contact & Dealer Inquiry"
-              >
-                <HiPhone className="text-sm shrink-0" />
-                <span className="hidden sm:inline">Inquire</span>
-              </button>
-
-              {/* Menu button: phones and tablets */}
-              <button
-                type="button"
-                onClick={() => setIsMenuOpen((prev) => !prev)}
-                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={isMenuOpen}
-                className="lg:hidden w-9 h-9 rounded-xl border border-[#282c35] bg-[#16181d] text-slate-200 hover:text-[#f3c26b] hover:border-[#f3c26b]/60 flex items-center justify-center transition cursor-pointer"
-              >
-                {isMenuOpen ? <HiX className="text-xl" /> : <HiMenu className="text-xl" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile / tablet menu panel */}
-          {isMenuOpen && (
-            <nav className="lg:hidden border-t border-[#282c35] bg-[#0f1013] max-h-[70vh] overflow-y-auto">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col text-sm font-bold uppercase tracking-wider">
-                <Link
-                  to="/"
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    setSelectedCategory("");
-                    setPage(1);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                  className="py-3 border-b border-[#282c35]/60 text-[#f3c26b]"
-                >
-                  Home
-                </Link>
-                {categories?.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    to={`/category/${cat.slug}`}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="py-3 border-b border-[#282c35]/60 text-slate-300 hover:text-[#f3c26b] transition flex items-center justify-between"
-                  >
-                    <span>{cat.name}</span>
-                    <HiChevronRight className="text-base opacity-60" />
-                  </Link>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    scrollToSection("contact-section");
-                  }}
-                  className="py-3 text-left text-slate-300 hover:text-[#f3c26b] uppercase cursor-pointer"
-                >
-                  Contact
-                </button>
-              </div>
-            </nav>
-          )}
-
-          {/* Tier 2: Category Navigation Menu Strip (desktop) */}
-          <div className="hidden lg:block bg-[#0f1013]/90 border-t border-[#282c35] backdrop-blur-md">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center lg:justify-start gap-1 sm:gap-2 py-2.5 text-xs uppercase font-bold tracking-wider">
-              {/* HOME Item */}
-              <button
-                onClick={() => {
-                  setSelectedCategory("");
-                  setPage(1);
-                }}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 ${
-                  selectedCategory === ""
-                    ? "text-slate-950 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] font-black shadow-md shadow-[#f3c26b]/20"
-                    : "text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d]"
-                }`}
-              >
-                HOME
-              </button>
-
-              {/* Dynamic Sunstar Categories (first 5) */}
-              {categories?.slice(0, 5).map((cat) => {
-                const catProducts = products?.filter(
-                  (p) => p.categoryId === cat.id || p.category?.id === cat.id,
-                );
-                return (
-                  <div key={cat.id} className="relative group">
-                    <Link
-                      to={`/category/${cat.slug}`}
-                      className="px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 flex items-center gap-1 text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d]"
-                    >
-                      <span>{cat.name}</span>
-                      <HiChevronDown className="text-[10px] opacity-60 group-hover:rotate-180 transition-transform duration-200" />
-                    </Link>
-
-                    <div className="hidden group-hover:block absolute left-0 top-full pt-2 w-60 z-50">
-                      <div className="rounded-xl bg-[#16181d] border border-[#282c35] shadow-2xl py-2 max-h-80 overflow-y-auto">
-                        {catProducts?.length > 0 ? (
-                          catProducts.map((prod) => (
-                            <Link
-                              key={prod.id}
-                              to={`/product/${prod.slug}`}
-                              className="block px-4 py-2 text-xs text-slate-300 hover:text-[#f3c26b] hover:bg-[#1f222a] transition truncate"
-                            >
-                              {prod.title}
-                            </Link>
-                          ))
-                        ) : (
-                          <Link
-                            to={`/category/${cat.slug}`}
-                            className="block px-4 py-2 text-xs text-slate-400 hover:text-[#f3c26b] hover:bg-[#1f222a] transition"
-                          >
-                            View all {cat.name}
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-
-              {/* More Dropdown (all categories) */}
-              {categories?.length > 5 && (
-                <div className="relative" ref={moreRef}>
-                  <button
-                    type="button"
-                    onClick={() => setIsMoreOpen((prev) => !prev)}
-                    className="px-3 py-1.5 rounded-lg whitespace-nowrap transition-all duration-200 flex items-center gap-1 text-slate-300 hover:text-[#f3c26b] hover:bg-[#16181d] cursor-pointer"
-                  >
-                    <span>MORE</span>
-                    <HiChevronDown
-                      className={`text-[10px] opacity-60 transition-transform duration-200 ${
-                        isMoreOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {isMoreOpen && (
-                    <div className="absolute left-0 top-full mt-2 w-60 rounded-xl bg-[#16181d] border border-[#282c35] shadow-2xl py-2 z-50 max-h-80 overflow-y-auto">
-                      {categories.map((cat) => (
-                        <Link
-                          key={cat.id}
-                          to={`/category/${cat.slug}`}
-                          onClick={() => setIsMoreOpen(false)}
-                          className="block px-4 py-2 text-xs text-slate-300 hover:text-[#f3c26b] hover:bg-[#1f222a] transition"
-                        >
-                          {cat.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <button
-                type="button"
-                onClick={() => scrollToSection("contact-section")}
-                className="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-400 hover:text-[#f3c26b] transition hidden sm:block cursor-pointer"
-              >
-                CONTACT
-              </button>
-            </div>
-          </div>
-        </header>
+      <SiteHeader />
 
         {/* ================= 1. FULL-WIDTH DYNAMIC HERO SLIDER ================= */}
         <section

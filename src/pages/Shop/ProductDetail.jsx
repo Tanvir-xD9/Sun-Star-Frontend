@@ -1,15 +1,30 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { HiArrowLeft, HiPhone, HiShieldCheck, HiSparkles, HiCheckCircle } from "react-icons/hi";
+import {
+  HiArrowRight,
+  HiChevronRight,
+  HiEye,
+  HiPhone,
+  HiShieldCheck,
+  HiSparkles,
+  HiCheckCircle,
+} from "react-icons/hi";
 import { FaWhatsapp } from "react-icons/fa";
 import api from "../../config/api";
 import { getImageUrl } from "../../utils/getImageUrl";
+import useProducts from "../../hooks/useProducts";
+import SiteHeader from "../../components/SiteHeader";
 
 const ProductDetail = () => {
   const { slug } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(null);
+  const {
+    products: relatedRaw,
+    loading: relatedLoading,
+    fetchProducts: fetchRelated,
+  } = useProducts();
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -27,23 +42,40 @@ const ProductDetail = () => {
       }
     };
     fetchProduct();
+    window.scrollTo({ top: 0 });
   }, [slug]);
+
+  // Related products: same category only.
+  const categoryId = product?.categoryId;
+  useEffect(() => {
+    if (categoryId) fetchRelated({ page: 1, limit: 9, categoryId });
+  }, [categoryId, fetchRelated]);
+
+  const related = categoryId
+    ? (relatedRaw || []).filter((p) => p.id !== product?.id).slice(0, 8)
+    : [];
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0c0d10] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#f3c26b]"></div>
+      <div className="min-h-screen bg-[#0c0d10] flex flex-col">
+        <SiteHeader />
+        <div className="flex-1 flex items-center justify-center">
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#f3c26b]"></div>
+        </div>
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-[#0c0d10] text-white flex flex-col items-center justify-center p-4">
-        <h2 className="text-xl font-bold text-slate-200">Product Not Found</h2>
-        <Link to="/" className="mt-4 text-[#f3c26b] font-medium hover:underline">
-          Return to Sunstar Store
-        </Link>
+      <div className="min-h-screen bg-[#0c0d10] text-white flex flex-col">
+        <SiteHeader />
+        <div className="flex-1 flex flex-col items-center justify-center p-4">
+          <h2 className="text-xl font-bold text-slate-200">Product Not Found</h2>
+          <Link to="/" className="mt-4 text-[#f3c26b] font-medium hover:underline">
+            Return to Sunstar Store
+          </Link>
+        </div>
       </div>
     );
   }
@@ -62,15 +94,26 @@ const ProductDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0c0d10] text-slate-100 py-6">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Back Link */}
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#f3c26b] transition mb-6"
-        >
-          <HiArrowLeft /> Back to Products Catalog
-        </Link>
+    <div className="min-h-screen bg-[#0c0d10] text-slate-100">
+      <SiteHeader />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Breadcrumb */}
+        <nav className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-slate-400 mb-6">
+          <Link to="/" className="hover:text-[#f3c26b] transition">Home</Link>
+          {product.category && (
+            <>
+              <HiChevronRight className="opacity-60" />
+              <Link
+                to={`/category/${product.category.slug}`}
+                className="hover:text-[#f3c26b] transition"
+              >
+                {product.category.name}
+              </Link>
+            </>
+          )}
+          <HiChevronRight className="opacity-60" />
+          <span className="text-slate-200 line-clamp-1">{product.title}</span>
+        </nav>
 
         {/* Product Card Container */}
         <div className="bg-[#16181d] rounded-3xl shadow-2xl border border-[#282c35] overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10">
@@ -228,6 +271,86 @@ const ProductDetail = () => {
             </div>
           </div>
         </div>
+
+        {/* Related Products (same category) */}
+        {product.category && (
+          <section className="mt-12">
+            <div className="flex items-end justify-between gap-4 border-b border-[#282c35] mb-6">
+              <h2 className="relative pb-3 text-sm sm:text-base font-bold uppercase tracking-wide text-[#f3c26b]">
+                Related Products
+                <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full bg-[#f3c26b]" />
+              </h2>
+              <Link
+                to={`/category/${product.category.slug}`}
+                className="pb-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-[#f3c26b] transition inline-flex items-center gap-1"
+              >
+                View all {product.category.name} <HiArrowRight />
+              </Link>
+            </div>
+
+            {relatedLoading ? (
+              <div className="flex justify-center py-12">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#f3c26b]"></div>
+              </div>
+            ) : related.length === 0 ? (
+              <p className="text-sm text-slate-400 py-8 text-center bg-[#16181d] rounded-2xl border border-[#282c35]">
+                No other products in {product.category.name} yet.
+              </p>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+                {related.map((p) => (
+                  <Link
+                    key={p.id}
+                    to={`/product/${p.slug}`}
+                    className="bg-[#16181d] rounded-2xl border border-[#282c35] hover:border-[#f3c26b]/50 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#f3c26b]/5 transition-all duration-300 flex flex-col group"
+                  >
+                    <div className="relative aspect-square bg-[#0f1013] overflow-hidden">
+                      {p.thumbnail ? (
+                        <img
+                          src={getImageUrl(p.thumbnail)}
+                          alt={p.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-slate-500 text-xs font-medium">
+                          Sunstar Product
+                        </div>
+                      )}
+                      {p.discountPrice && (
+                        <span className="absolute top-2 left-2 bg-[#f3c26b] text-slate-950 text-[10px] font-black px-2 py-0.5 rounded shadow">
+                          SALE
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between">
+                      <div>
+                        <span className="text-[11px] font-bold text-[#f3c26b] uppercase tracking-wider">
+                          {p.category?.name}
+                        </span>
+                        <h3 className="font-semibold text-white text-sm mt-0.5 line-clamp-1 group-hover:text-[#f3c26b] transition">
+                          {p.title}
+                        </h3>
+                      </div>
+                      <div className="mt-3 flex items-center justify-between">
+                        {p.discountPrice ? (
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="font-bold text-white text-base">৳{p.discountPrice}</span>
+                            <span className="text-xs text-slate-500 line-through">৳{p.price}</span>
+                          </div>
+                        ) : (
+                          <span className="font-bold text-white text-base">৳{p.price}</span>
+                        )}
+                        <span className="p-2 rounded-xl bg-[#282c35] group-hover:bg-[#f3c26b] text-[#f3c26b] group-hover:text-slate-950 transition shadow-sm">
+                          <HiEye className="text-lg" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </div>
   );

@@ -17,7 +17,8 @@ const QuickActions = () => {
     {
       title: "View Storefront",
       icon: <FaStore />,
-      path: "/",
+      path: "/shop",
+      newTab: true,
     },
   ];
 
@@ -30,7 +31,9 @@ const QuickActions = () => {
           <button
             key={index}
             className="w-full flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg font-medium text-sm transition shadow-sm"
-            onClick={() => navigate(item.path)}
+            onClick={() =>
+              item.newTab ? window.open(item.path, "_blank") : navigate(item.path)
+            }
           >
             <span className="text-lg">{item.icon}</span>
             {item.title}
