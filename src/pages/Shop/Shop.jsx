@@ -969,7 +969,7 @@ const Shop = () => {
                     <HiLocationMarker className="text-[#f3c26b] text-lg shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-white">Sunstar® Official Showroom</p>
-                      <p className="text-slate-400 mt-0.5">Dhaka, Bangladesh</p>
+                      <p className="text-slate-400 mt-0.5">Wari, Dhaka, Bangladesh</p>
                     </div>
                   </div>
 
@@ -980,13 +980,13 @@ const Shop = () => {
 
                   <div className="flex items-center gap-3 bg-[#0f1013] p-3.5 rounded-xl border border-[#282c35]">
                     <HiPhone className="text-[#f3c26b] text-lg shrink-0" />
-                    <span>+880 1800-SUNSTAR (786782)</span>
+                    <span>+880 1718 342516</span>
                   </div>
                 </div>
 
                 <div className="pt-2">
                   <a
-                    href="https://maps.google.com/?q=Dhaka,Bangladesh"
+                    href="https://www.google.com/maps?q=51.494889,-0.099028"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-extrabold text-xs px-6 py-3 rounded-xl shadow-lg transition"
@@ -1002,7 +1002,7 @@ const Shop = () => {
                 <div className="w-full h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#282c35] bg-[#0f1013] shadow-inner">
                   <iframe
                     title="Sunstar Showroom Location"
-                    src="https://www.google.com/maps?q=Dhaka,Bangladesh&output=embed"
+                    src="https://www.google.com/maps?q=51.494889,-0.099028&z=16&output=embed"
                     className="w-full h-full border-0 filter invert-[90%] hue-rotate-180 contrast-95"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -1038,15 +1038,15 @@ const Shop = () => {
               <div className="space-y-2.5 text-xs text-slate-300 pt-1">
                 <div className="flex items-center gap-2.5">
                   <HiLocationMarker className="text-[#f3c26b] text-base shrink-0" />
-                  <span>Dhaka, Bangladesh</span>
+                  <span>Wari, Dhaka, Bangladesh</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <HiPhone className="text-[#f3c26b] text-base shrink-0" />
-                  <span>Phone: (+880) 1800-SUNSTAR (786782)</span>
+                  <span>Phone: (+880) 1718 342516</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <HiMail className="text-[#f3c26b] text-base shrink-0" />
-                  <span>support@sunstar.com.bd</span>
+                  <span>info@sunfordjapan.com</span>
                 </div>
               </div>
 

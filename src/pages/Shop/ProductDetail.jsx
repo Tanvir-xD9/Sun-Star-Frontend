@@ -266,7 +266,7 @@ const ProductDetail = () => {
               </div>
               <p className="text-[11px] text-slate-400 text-center sm:text-left">
                 Interested in wholesale or retail availability? Reach us at{" "}
-                <span className="text-[#f3c26b] font-semibold">+880 1800-SUNSTAR (786782)</span>.
+                <span className="text-[#f3c26b] font-semibold">+880 1718 342516</span>.
               </p>
             </div>
           </div>
