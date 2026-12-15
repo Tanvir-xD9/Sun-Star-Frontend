@@ -986,7 +986,7 @@ const Shop = () => {
 
                 <div className="pt-2">
                   <a
-                    href="https://www.google.com/maps?q=51.494889,-0.099028"
+                    href="https://www.google.com/maps?q=Wari,+Dhaka,+Bangladesh"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-gradient-to-r from-[#fbe6ba] to-[#f3c26b] hover:from-[#f3c26b] hover:to-[#caa043] text-slate-950 font-extrabold text-xs px-6 py-3 rounded-xl shadow-lg transition"
@@ -1002,7 +1002,7 @@ const Shop = () => {
                 <div className="w-full h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#282c35] bg-[#0f1013] shadow-inner">
                   <iframe
                     title="Sunstar Showroom Location"
-                    src="https://www.google.com/maps?q=51.494889,-0.099028&z=16&output=embed"
+                    src="https://www.google.com/maps?q=Wari,+Dhaka,+Bangladesh&z=15&output=embed"
                     className="w-full h-full border-0 filter invert-[90%] hue-rotate-180 contrast-95"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
